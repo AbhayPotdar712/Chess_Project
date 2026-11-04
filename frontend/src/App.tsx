@@ -147,15 +147,9 @@ function App() {
     setPlayerSearchMessage(refreshCurrent
       ? `Refreshing ${username} from Chess.com…`
       : 'Checking the Chess.com profile…')
-    try {
-      const response = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}`)
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.detail || `Player search failed (${response.status}).`)
-      const player = data.player as PrimaryPlayerProfile
-      setPrimaryProfile(player)
-      setActiveWorkspacePlayer(username)
+
+    const prepareDashboard = () => {
       setPlayerUsername(username)
-      if (establishLoginPlayer) setPrimaryPlayerUsername(username)
       setPlayerSearchText(refreshCurrent ? '' : username)
       setHasEnteredWorkspace(true)
       setActivePage('Dashboard')
@@ -173,6 +167,22 @@ function App() {
       setRecentGamesError('')
       setRecentGamesLoading(true)
       setDashboardDataVersion(version => version + 1)
+    }
+
+    if (establishLoginPlayer) {
+      prepareDashboard()
+      setPlayerSearchMessage('Opening your dashboard while checking the Chess.com profile…')
+    }
+    try {
+      const response = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}`)
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.detail || `Player search failed (${response.status}).`)
+      const player = data.player as PrimaryPlayerProfile
+      setPrimaryProfile(player)
+      setActiveWorkspacePlayer(username)
+      setPlayerUsername(username)
+      if (establishLoginPlayer) setPrimaryPlayerUsername(username)
+      if (!establishLoginPlayer) prepareDashboard()
       setPlayerSearchMessage(mode === 'full'
         ? `Profile loaded. Full game history is syncing in the background; previously synced months will be reused.`
         : `Profile loaded. The latest game archives are syncing in the background.`)
@@ -188,6 +198,7 @@ function App() {
           setPlayerSearchMessage(error instanceof Error ? `Profile loaded, but game sync failed: ${error.message}` : 'Profile loaded, but game sync failed.')
         })
     } catch (error) {
+      if (establishLoginPlayer) setHasEnteredWorkspace(false)
       setPlayerSearchMessage('')
       setPlayerSearchError(error instanceof Error ? error.message : 'Unable to load this Chess.com player.')
     } finally {

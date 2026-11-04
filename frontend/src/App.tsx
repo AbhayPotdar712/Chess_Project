@@ -14,7 +14,7 @@ const GameHistoryPage = lazy(() => import('./components/GameHistoryPage'));
 import { getPlayerStatistics, getPlayerPhaseAnalytics, getPlayerDna, getOpeningAnalytics, getRecentGames } from './services/api'
 import type { PlayerStatistics, PlayerPhaseAnalytics, PlayerDna, OpeningAnalytics } from './types/chess'
 import type { RecentGame } from './services/api'
-import { getConfiguredUsername, getPrimaryPlayerUsername, setActiveWorkspacePlayer } from './services/appSettings'
+import { getConfiguredUsername, setActiveWorkspacePlayer } from './services/appSettings'
 
 const AICoachPage = lazy(() => import('./components/AICoachPage'));
 
@@ -100,16 +100,10 @@ function App() {
     const refreshConfiguredPlayer = () => {
       void getConfiguredUsername().then(username => { setPlayerUsername(username); setPlayerSearchText(username) })
     }
-    const refreshPrimaryPlayer = () => {
-      void getPrimaryPlayerUsername('').then(setPrimaryPlayerUsername)
-    }
     refreshConfiguredPlayer()
-    refreshPrimaryPlayer()
     window.addEventListener('chess-settings-updated', refreshConfiguredPlayer)
-    window.addEventListener('chess-settings-updated', refreshPrimaryPlayer)
     return () => {
       window.removeEventListener('chess-settings-updated', refreshConfiguredPlayer)
-      window.removeEventListener('chess-settings-updated', refreshPrimaryPlayer)
     }
   }, [])
 
@@ -139,7 +133,7 @@ function App() {
     return () => controller.abort()
   }, [primaryPlayerUsername])
 
-  async function syncWorkspacePlayer(inputUsername: string, refreshCurrent = false) {
+  async function syncWorkspacePlayer(inputUsername: string, refreshCurrent = false, establishLoginPlayer = false) {
     const username = inputUsername.trim().toLowerCase()
     if (!username || username.length > 100 || /\s/.test(username)) {
       setPlayerSearchError('Enter a valid Chess.com username.')
@@ -158,6 +152,7 @@ function App() {
       if (!response.ok) throw new Error(data.detail || `Player search failed (${response.status}).`)
       setActiveWorkspacePlayer(username)
       setPlayerUsername(username)
+      if (establishLoginPlayer) setPrimaryPlayerUsername(username)
       setPlayerSearchText(refreshCurrent ? '' : username)
       setHasEnteredWorkspace(true)
       setActivePage('Dashboard')
@@ -188,10 +183,10 @@ function App() {
   async function refreshPrimaryPlayer() {
     setRefreshingWorkspace(true)
     setPlayerSearchError('')
-    setPlayerSearchMessage('Loading the primary player configured in Settings…')
+    setPlayerSearchMessage('Refreshing your logged-in Chess.com profile…')
     try {
-      const username = await getPrimaryPlayerUsername('')
-      if (!username) throw new Error('Set a primary Chess.com username in Settings before refreshing.')
+      const username = primaryPlayerUsername
+      if (!username) throw new Error('Log in with a Chess.com username before refreshing.')
       await syncWorkspacePlayer(username, true)
     } catch (error) {
       setPlayerSearchMessage('')
@@ -393,7 +388,7 @@ function App() {
           <div className="workspace-login-eyebrow">PUBLIC CHESS.COM PLAYER DATA</div>
           <h1>Open your chess workspace</h1>
           <p>Enter a Chess.com username to load the player profile, sync public game archives, and open the analytics dashboard.</p>
-          <form onSubmit={event => { event.preventDefault(); void syncWorkspacePlayer(playerSearchText); }}>
+          <form onSubmit={event => { event.preventDefault(); void syncWorkspacePlayer(playerSearchText, false, true); }}>
             <label htmlFor="workspace-login-username">Chess.com username</label>
             <input
               id="workspace-login-username"

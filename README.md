@@ -6,7 +6,7 @@ Local chess analytics and coaching with FastAPI, PostgreSQL, Stockfish, React, a
 
 ## Local setup
 
-1. Install Python, Node.js, PostgreSQL, Stockfish, and Ollama.
+1. Install Python 3.12, Node.js 22, PostgreSQL 16, Stockfish, and Ollama. PostgreSQL, Stockfish, and Ollama are external runtime services; `requirements.txt` installs Python packages only. Frontend packages are pinned in `frontend/package-lock.json`.
 2. Copy `backend/.env.example` to `backend/.env` and set `DATABASE_URL` to your local PostgreSQL database. Adjust `OLLAMA_URL`, `OLLAMA_MODEL`, and `STOCKFISH_PATH` if your local installs differ.
 3. Set up project dependencies:
 
@@ -14,7 +14,7 @@ Local chess analytics and coaching with FastAPI, PostgreSQL, Stockfish, React, a
    python3 -m venv .venv
    source .venv/bin/activate
    pip install -r requirements.txt
-   cd frontend && npm install && cd ..
+   cd frontend && npm ci && cd ..
    ```
 
 4. Create the database tables if starting from an empty database:

@@ -1,3 +1,7 @@
+# Python 3.12 dependencies for the backend, analytics, migrations, and tests.
+# Install with: python -m pip install -r requirements.txt
+# External runtime requirements (install separately): PostgreSQL 16, Stockfish, Ollama.
+# Frontend dependencies are managed by frontend/package.json and package-lock.json (npm ci).
 alembic==1.20.1
 annotated-doc==0.0.5
 annotated-types==0.8.0

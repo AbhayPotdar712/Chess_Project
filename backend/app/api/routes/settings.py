@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -12,7 +12,15 @@ router = APIRouter(prefix="/api/settings", tags=["Settings"])
 class SettingsUpdate(BaseModel):
     chesscom_username: str = Field(min_length=1, max_length=100)
     auto_sync_enabled: bool
-    sync_interval_minutes: int = Field(ge=15, le=1440)
+    sync_interval_minutes: int = Field(ge=1, le=1440)
+
+    @field_validator("sync_interval_minutes")
+    @classmethod
+    def validate_sync_interval(cls, value: int) -> int:
+        allowed_intervals = {1, 5, 15, 30, 60, 180, 360, 1440}
+        if value not in allowed_intervals:
+            raise ValueError("Choose a supported sync interval.")
+        return value
 
 
 def _get_or_create(db: Session) -> AppSettings:

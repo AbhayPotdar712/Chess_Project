@@ -25,6 +25,7 @@ Free plans and quotas can change. Check the provider pages before creating servi
    psql "${DATABASE_URL/postgresql+psycopg/postgresql}" -v ON_ERROR_STOP=1 -f database/migrations/001_analysis_fields_and_indexes.sql
    psql "${DATABASE_URL/postgresql+psycopg/postgresql}" -v ON_ERROR_STOP=1 -f database/migrations/002_unique_opening_identity.sql
    psql "${DATABASE_URL/postgresql+psycopg/postgresql}" -v ON_ERROR_STOP=1 -f database/migrations/003_automatic_sync_settings.sql
+   psql "${DATABASE_URL/postgresql+psycopg/postgresql}" -v ON_ERROR_STOP=1 -f database/migrations/004_sync_interval_options.sql
    ```
 
    Run this only against the new empty Supabase project. These commands create schema objects; they do not copy the local development database or its games. `psql` must be installed locally. Keep the shell history and connection string private.

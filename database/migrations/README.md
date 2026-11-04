@@ -1,6 +1,6 @@
 # Database migrations
 
-Apply SQL migrations in numeric order using the PostgreSQL client that matches the server major version. Back up the database first. The current local database has migrations `001_analysis_fields_and_indexes.sql`, `002_unique_opening_identity.sql`, and `003_automatic_sync_settings.sql` applied. Migration 003 creates the singleton settings row used by the Settings page and scheduled Chess.com sync.
+Apply SQL migrations in numeric order using the PostgreSQL client that matches the server major version. Back up the database first. Migration 003 creates the singleton settings row used by the Settings page and scheduled Chess.com sync. Migration 004 adds support for the 1-minute and 5-minute sync interval choices.
 
 For a configured local `.env`, from the repository root:
 
@@ -8,6 +8,7 @@ For a configured local `.env`, from the repository root:
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/001_analysis_fields_and_indexes.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/002_unique_opening_identity.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/003_automatic_sync_settings.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/migrations/004_sync_interval_options.sql
 ```
 
 If the URL uses SQLAlchemy's `postgresql+psycopg://` scheme, use the equivalent `postgresql://` URL with `psql`.

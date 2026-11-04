@@ -49,7 +49,7 @@ See [the free deployment guide](docs/FREE_DEPLOYMENT.md) for Cloudflare Pages, R
 
 ## Chess.com sync and settings
 
-Open **Settings** in the application to set the Chess.com username and automatic sync interval. Automatic sync checks the latest two monthly archives and safely skips games already imported. The API must stay running for scheduled syncs; the Settings page also supports a manual **Sync now**. Imported game lists and analytics refresh in the app every minute while open. Chess.com provides monthly archives, so updates are periodic rather than instant push notifications. The local database must have migration `003_automatic_sync_settings.sql` applied.
+Open **Settings** in the application to set the Chess.com username and automatic sync interval (including 1-minute and 5-minute options). Automatic sync checks the latest two monthly archives and safely skips games already imported. The API must stay running for scheduled syncs; the Settings page also supports a manual **Sync now**. Imported game lists and analytics refresh in the app every minute while open. Chess.com provides monthly archives, so updates are periodic rather than instant push notifications. Apply database migrations `003_automatic_sync_settings.sql` and `004_sync_interval_options.sql`.
 
 ## Opening reference and backfill
 

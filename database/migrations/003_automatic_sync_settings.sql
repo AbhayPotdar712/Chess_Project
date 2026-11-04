@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS app_settings (
     id INTEGER PRIMARY KEY CHECK (id = 1),
     chesscom_username VARCHAR(100) NOT NULL DEFAULT 'the_morningstar07',
     auto_sync_enabled BOOLEAN NOT NULL DEFAULT FALSE,
-    sync_interval_minutes INTEGER NOT NULL DEFAULT 60 CHECK (sync_interval_minutes BETWEEN 15 AND 1440),
+    sync_interval_minutes INTEGER NOT NULL DEFAULT 60 CHECK (sync_interval_minutes IN (1, 5, 15, 30, 60, 180, 360, 1440)),
     last_sync_at TIMESTAMPTZ NULL,
     last_sync_status VARCHAR(20) NOT NULL DEFAULT 'never',
     last_sync_message TEXT NULL,
@@ -50,7 +50,7 @@ BEGIN
     ) THEN
         ALTER TABLE app_settings
             ADD CONSTRAINT app_settings_sync_interval_minutes_check
-            CHECK (sync_interval_minutes BETWEEN 15 AND 1440);
+            CHECK (sync_interval_minutes IN (1, 5, 15, 30, 60, 180, 360, 1440));
     END IF;
 END
 $$;

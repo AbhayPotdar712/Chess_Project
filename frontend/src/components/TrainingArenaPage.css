@@ -1,0 +1,35 @@
+
+.training-page{padding:28px 30px 36px;color:#e8f2ff;min-height:100%;background:transparent}
+.training-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.training-heading h1{font-size:30px;margin:8px 0 5px;font-weight:750;letter-spacing:-.7px}
+.training-heading p{color:#91a8c4;margin:0;font-size:13px}
+.training-eyebrow{display:flex;align-items:center;gap:8px;color:#43c8ff;font-size:10px;letter-spacing:1.8px;font-weight:800}
+.training-reset,.training-secondary{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #254b72;background:#10243b;color:#bfe9ff;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer}
+.training-layout{display:grid;grid-template-columns:minmax(300px,1.1fr) minmax(280px,.9fr);gap:20px;align-items:start}
+.training-board-panel,.training-card{background:linear-gradient(145deg,rgba(15,32,54,.96),rgba(8,19,34,.96));border:1px solid #1b3858;border-radius:15px;padding:18px;box-shadow:0 12px 35px #02091455}
+.training-board-top{display:flex;justify-content:space-between;gap:10px;color:#7fa3c7;font-size:9px;letter-spacing:1px;margin-bottom:14px}
+.training-board{width:min(100%,620px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);margin:auto;border:3px solid #233e5d;border-radius:5px;overflow:hidden}
+.training-square{position:relative;border:0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;aspect-ratio:1}
+.training-square.light{background:#c5d6e3}.training-square.dark{background:#52718d}.training-square.selected{box-shadow:inset 0 0 0 4px #20c8ff;background:#287f9e}
+.chess-piece{font-family:"Apple Symbols","Noto Sans Symbols 2",serif;font-size:clamp(25px,5vw,53px);line-height:1;user-select:none;z-index:1}
+.white-piece{color:#fff;text-shadow:0 2px 2px #27394d,0 0 2px #27394d}.black-piece{color:#101a28;text-shadow:0 1px 1px #d7e2ef}
+.rank-label,.file-label{position:absolute;font-size:9px;font-weight:800;color:#21364b;z-index:2}.rank-label{top:3px;left:4px}.file-label{bottom:2px;right:4px}
+.training-board-hint{font-size:11px;color:#7892ad;text-align:center;margin-top:13px}
+.training-side{display:grid;gap:16px}.training-card-title{display:flex;align-items:center;gap:9px;color:#b9eaff;font-weight:750;font-size:14px;margin-bottom:17px}
+.training-card label{display:block;color:#8ea8c3;font-size:11px;margin:13px 0 7px}
+.training-card input:not([type=range]),.training-card textarea{box-sizing:border-box;width:100%;background:#081626;border:1px solid #294765;border-radius:8px;color:#e9f5ff;padding:11px;font:inherit;font-size:12px;outline:none}
+.training-card textarea{resize:vertical;font-family:monospace}
+.training-move-row{display:flex;gap:8px}.training-move-row button{border:0;border-radius:8px;background:#087fc0;color:white;padding:0 15px;cursor:pointer}.training-move-row button:disabled{opacity:.4}
+.training-range{width:100%;accent-color:#16b9f0}.training-secondary{width:100%;margin-top:9px}
+.training-error{color:#ff8e9b;font-size:12px;margin-top:12px}.training-loading{color:#54d5ff;font-size:12px;margin-top:12px}
+.training-empty{color:#829ab4;font-size:12px;line-height:1.7;padding:10px 0}
+.training-quality{display:inline-flex;padding:7px 12px;border:1px solid #287fa9;background:#0d3854;border-radius:8px;color:#65d8ff;font-weight:800;font-size:13px;margin-bottom:14px}
+.training-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.training-result-grid div{background:#091a2b;border:1px solid #1b3855;border-radius:9px;padding:12px}
+.training-result-grid span{display:block;color:#819bb7;font-size:10px;margin-bottom:6px}.training-result-grid strong{font-size:15px;color:#e6f5ff}
+.training-note{font-size:11px;color:#8da8c2;line-height:1.6;margin:12px 0 0}.training-success{color:#54e3a3;font-weight:750}
+.training-disclaimer{font-size:10px;color:#6f89a5;margin-top:18px;line-height:1.6}
+@media(max-width:850px){.training-layout{grid-template-columns:1fr}.training-board-panel{max-width:680px;width:100%;box-sizing:border-box;margin:auto}}
+@media(max-width:560px){.training-page{padding:18px 12px}.training-heading{align-items:flex-start;flex-direction:column}.training-heading h1{font-size:25px}.training-board-panel,.training-card{padding:12px}.training-board-top{font-size:8px}.chess-piece{font-size:clamp(21px,8vw,42px)}}
+.training-heading-actions{display:flex;gap:10px;align-items:center}
+.training-heading-actions button:disabled{opacity:.45;cursor:not-allowed}

@@ -1,0 +1,125 @@
+.analysis-controls {
+  margin: 22px 0;
+  padding: 21px 23px;
+  border: 1px solid rgba(74, 157, 255, .22);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(20, 48, 86, .48), rgba(9, 22, 43, .8));
+  color: #e8f1ff;
+}
+
+.analysis-controls-copy {
+  margin-bottom: 18px;
+}
+
+.analysis-controls-eyebrow {
+  color: #65b9ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.analysis-controls-copy h3 {
+  margin: 7px 0 5px;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.analysis-controls-copy p {
+  margin: 0;
+  color: #91a7c8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.analysis-controls-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.analysis-depth-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.analysis-depth-label span {
+  color: #9cb0ce;
+  font-size: 10px;
+}
+
+.analysis-depth-label select {
+  min-width: 130px;
+  padding: 10px 12px;
+  border: 1px solid rgba(112, 164, 231, .25);
+  border-radius: 9px;
+  outline: none;
+  background: #101f38;
+  color: #eaf2ff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.analysis-start-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 10px 17px;
+  border: 1px solid rgba(92, 171, 255, .45);
+  border-radius: 9px;
+  background: linear-gradient(110deg, #1769cf, #168fcb);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter .2s ease, opacity .2s ease;
+}
+
+.analysis-start-button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.analysis-start-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.analysis-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: analysis-spin .7s linear infinite;
+}
+
+@keyframes analysis-spin {
+  to { transform: rotate(360deg); }
+}
+
+.analysis-controls-note {
+  margin-top: 14px;
+  color: #7187a7;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.analysis-success,
+.analysis-error {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.analysis-success { color: #72ddb3; }
+.analysis-error { color: #ff858c; }
+
+@media (max-width: 520px) {
+  .analysis-controls { padding: 17px; }
+  .analysis-controls-actions { align-items: stretch; flex-direction: column; }
+  .analysis-depth-label select,
+  .analysis-start-button { width: 100%; }
+}

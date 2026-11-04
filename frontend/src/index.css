@@ -1,0 +1,28 @@
+:root {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #e7f1fa;
+  background: #050d16;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --bg: #050d16;
+  --panel: #0a1724;
+  --panel-light: #0d1d2c;
+  --border: rgba(88, 145, 180, 0.17);
+  --muted: #71879a;
+  --muted-light: #9aafc0;
+  --blue: #19bff4;
+  --cyan: #22d4ed;
+  --gold: #e8c76a;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+::selection { background: rgba(25, 191, 244, .3); color: white; }
+#root { min-height: 100vh; }

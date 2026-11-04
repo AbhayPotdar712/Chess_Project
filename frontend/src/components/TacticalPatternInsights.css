@@ -1,0 +1,24 @@
+.tactical-panel{margin:28px 0;padding:25px;border:1px solid rgba(70,167,255,.2);border-radius:20px;background:linear-gradient(145deg,rgba(12,27,49,.97),rgba(8,17,33,.97));color:#e8f1ff}
+.tactical-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.tactical-heading h2{margin:7px 0 5px;font-size:21px;color:#f3f7ff}
+.tactical-heading p,.tactical-message{margin:0;color:#8fa6c4;font-size:13px;line-height:1.6}
+.tactical-eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:800;color:#51b9ff}
+.tactical-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(45,151,255,.13);color:#60c2ff;font-size:27px}
+.tactical-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:17px}
+.tactical-stats div{padding:15px;border:1px solid rgba(130,166,207,.13);border-radius:12px;background:rgba(255,255,255,.025)}
+.tactical-stats strong,.tactical-pattern-card strong{display:block;font-size:23px;color:#fff}
+.tactical-stats span,.tactical-pattern-card span{font-size:11px;color:#91a9c6}
+.tactical-pattern-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tactical-pattern-card{padding:14px;border:1px solid rgba(75,173,255,.2);border-radius:12px;background:rgba(42,123,188,.08)}
+.tactical-results{margin-top:22px}
+.tactical-results h3{font-size:14px;color:#eaf3ff;margin:0 0 13px}
+.tactical-result{padding:14px 0;border-top:1px solid rgba(130,166,207,.13)}
+.tactical-result-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#c4d5e9}
+.tactical-result-meta span{color:#75bfff}
+.tactical-detail{margin-top:10px;padding:11px 13px;border-radius:10px;background:rgba(255,255,255,.03)}
+.tactical-detail b{font-size:12px;color:#73c5ff}
+.tactical-detail p{margin:5px 0;color:#b6c8de;font-size:12px;line-height:1.5}
+.tactical-detail small{font-size:10px;color:#819bb9}
+.tactical-footnote{margin:17px 0 0;color:#7893b3;font-size:10px;line-height:1.6}
+.tactical-error{padding:12px;color:#ffaaaa;font-size:12px;line-height:1.6}
+@media(max-width:600px){.tactical-panel{padding:18px}.tactical-stats,.tactical-pattern-grid{grid-template-columns:1fr}}

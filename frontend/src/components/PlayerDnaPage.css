@@ -1,0 +1,324 @@
+.dna-page {
+  padding: 30px 34px 40px;
+  min-height: 100%;
+  color: #e8f0ff;
+}
+
+.dna-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.dna-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #58baff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  margin-bottom: 10px;
+}
+
+.dna-header h1 {
+  margin: 0 0 7px;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -1px;
+}
+
+.dna-header p {
+  margin: 0;
+  color: #899dbb;
+  font-size: 12px;
+}
+
+.dna-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(83, 170, 255, .25);
+  border-radius: 8px;
+  background: rgba(36, 111, 190, .1);
+  color: #b8dfff;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.dna-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  border: 1px solid rgba(76, 161, 255, .24);
+  border-radius: 13px;
+  background: linear-gradient(110deg, rgba(15, 55, 98, .72), rgba(10, 23, 45, .9));
+  margin-bottom: 29px;
+}
+
+.dna-hero-icon {
+  flex: 0 0 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: #69c8ff;
+  background: rgba(55, 155, 255, .12);
+  border: 1px solid rgba(91, 184, 255, .28);
+}
+
+.dna-hero-copy {
+  flex: 1;
+}
+
+.dna-hero-copy > span,
+.dna-hero-user > span {
+  color: #69bfff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.dna-hero-copy h2 {
+  margin: 7px 0;
+  font-size: 19px;
+}
+
+.dna-hero-copy p {
+  margin: 0;
+  color: #9aacc6;
+  font-size: 11px;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.dna-hero-user {
+  min-width: 150px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(91, 157, 225, .2);
+}
+
+.dna-hero-user strong {
+  display: block;
+  margin: 8px 0 5px;
+  color: #eaf5ff;
+  font-size: 12px;
+}
+
+.dna-hero-user small {
+  color: #8198b7;
+  font-size: 9px;
+}
+
+.dna-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.dna-section-heading > div > span {
+  color: #56b8ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.dna-section-heading h2 {
+  margin: 5px 0 0;
+  font-size: 17px;
+}
+
+.dna-count {
+  color: #8ea3c1;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.dna-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.dna-metric-card {
+  padding: 20px;
+  border: 1px solid rgba(91, 157, 225, .15);
+  border-radius: 11px;
+  background: rgba(11, 26, 49, .82);
+}
+
+.dna-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dna-card-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(55, 147, 235, .12);
+  color: #63bfff;
+}
+
+.dna-card-number {
+  color: #526a8a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.dna-metric-card h3 {
+  margin: 17px 0 12px;
+  font-size: 14px;
+}
+
+.dna-score-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dna-score-line strong {
+  color: #f1f7ff;
+  font-size: 27px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dna-score-line > span {
+  color: #71c4ff;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.dna-progress-track {
+  height: 6px;
+  overflow: hidden;
+  margin: 12px 0;
+  border-radius: 10px;
+  background: rgba(100, 133, 174, .15);
+}
+
+.dna-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #237ce2, #58d4ff);
+  box-shadow: 0 0 12px rgba(69, 174, 255, .28);
+}
+
+.dna-metric-card p {
+  margin: 0;
+  color: #91a5c1;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.dna-interpretation {
+  display: flex;
+  gap: 15px;
+  margin-top: 19px;
+  padding: 21px;
+  border: 1px solid rgba(81, 172, 255, .2);
+  border-radius: 12px;
+  background: linear-gradient(110deg, rgba(14, 42, 75, .8), rgba(9, 23, 44, .85));
+}
+
+.dna-interpretation-icon {
+  color: #70c9ff;
+}
+
+.dna-interpretation span {
+  color: #69bfff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.dna-interpretation h2 {
+  margin: 7px 0;
+  font-size: 15px;
+}
+
+.dna-interpretation p {
+  margin: 0;
+  color: #9aacc6;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.dna-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: #7186a4;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.dna-footer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39d69b;
+  box-shadow: 0 0 9px rgba(57, 214, 155, .6);
+}
+
+.dna-empty,
+.dna-message {
+  padding: 55px 20px;
+  text-align: center;
+  color: #91a5c1;
+  font-size: 13px;
+}
+
+.dna-empty {
+  border: 1px solid rgba(91, 157, 225, .15);
+  border-radius: 12px;
+  background: rgba(11, 26, 49, .78);
+}
+
+.dna-empty h3 {
+  color: #dbe9fa;
+  font-size: 14px;
+}
+
+.dna-empty p {
+  font-size: 11px;
+}
+
+.dna-error {
+  color: #ff9ba5;
+}
+
+.dna-error button {
+  display: block;
+  margin: 14px auto;
+  padding: 8px 14px;
+  color: #ff9ba5;
+  background: transparent;
+  border: 1px solid rgba(255, 130, 144, .3);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 750px) {
+  .dna-page { padding: 22px 15px 30px; }
+  .dna-header { align-items: flex-start; flex-direction: column; }
+  .dna-hero { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
+  .dna-hero-user {
+    width: 100%;
+    padding: 13px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(91, 157, 225, .2);
+  }
+  .dna-metric-grid { grid-template-columns: 1fr; }
+}

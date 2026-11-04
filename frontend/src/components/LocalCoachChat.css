@@ -1,0 +1,360 @@
+.local-coach {
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(83, 156, 255, .2);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0d1b32, #091426);
+  color: #e8f1ff;
+}
+
+.local-coach-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 21px 23px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.local-coach-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.local-coach-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(65, 166, 255, .35);
+  border-radius: 13px;
+  background: rgba(36, 125, 224, .13);
+  color: #63baff;
+}
+
+.local-coach-eyebrow {
+  color: #66baff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.local-coach-title h2 {
+  margin: 4px 0;
+  font-size: 19px;
+}
+
+.local-coach-title p {
+  margin: 0;
+  color: #8da3c3;
+  font-size: 11px;
+}
+
+.local-coach-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.local-coach-status.online {
+  color: #62d9a8;
+  background: rgba(62, 208, 148, .07);
+}
+
+.local-coach-status.offline {
+  color: #ffb56d;
+  background: rgba(255, 170, 80, .07);
+}
+
+.local-coach-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-height: 240px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.local-coach-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 92%;
+}
+
+.local-coach-message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.local-coach-avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(57, 143, 255, .13);
+  color: #70bcff;
+}
+
+.local-coach-message.user .local-coach-avatar {
+  background: rgba(224, 180, 83, .12);
+  color: #e5c16e;
+}
+
+.local-coach-bubble {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 4px 13px 13px 13px;
+  background: rgba(255,255,255,.035);
+}
+
+.local-coach-message.user .local-coach-bubble {
+  border-radius: 13px 4px 13px 13px;
+  background: rgba(33, 112, 204, .14);
+}
+
+.local-coach-sender {
+  display: block;
+  margin-bottom: 7px;
+  color: #75baff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.local-coach-message.user .local-coach-sender {
+  color: #e2c16f;
+  text-align: right;
+}
+
+.local-coach-bubble p {
+  margin: 0;
+  color: #d1def1;
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.local-coach-thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8eb9e9 !important;
+}
+
+.local-coach-spinner {
+  animation: local-coach-rotate 1s linear infinite;
+}
+
+@keyframes local-coach-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.local-coach-form {
+  padding: 18px 22px 20px;
+  border-top: 1px solid rgba(255,255,255,.07);
+  background: rgba(0,0,0,.12);
+}
+
+.local-coach-options {
+  margin-bottom: 14px;
+}
+
+.local-coach-options label,
+.local-coach-context {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.local-coach-options label span,
+.local-coach-context > span {
+  color: #93a8c7;
+  font-size: 10px;
+}
+
+.local-coach-options select,
+.local-coach-context textarea,
+.local-coach-input-row input {
+  border: 1px solid rgba(112, 164, 231, .2);
+  border-radius: 9px;
+  outline: none;
+  background: #101f36;
+  color: #e9f2ff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.local-coach-options select {
+  width: 170px;
+  padding: 9px 11px;
+}
+
+.local-coach-context textarea {
+  width: 100%;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  line-height: 1.6;
+}
+
+.local-coach-input-row {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.local-coach-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 13px;
+}
+
+.local-coach-input-row button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #1769cf, #168fcb);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.local-coach-input-row button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.local-coach-error {
+  margin: 10px 0 0;
+  color: #ff858c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.local-coach-privacy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 13px 0 0;
+  color: #7288a8;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.local-coach-privacy span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #54d5a2;
+}
+
+@media (max-width: 600px) {
+  .local-coach-header { align-items: flex-start; flex-direction: column; padding: 17px; }
+  .local-coach-messages { padding: 16px; }
+  .local-coach-form { padding: 16px; }
+  .local-coach-message { max-width: 100%; }
+  .local-coach-input-row button { padding: 0 12px; }
+}
+
+/* Game-aware local AI coach */
+.local-coach {
+  background: linear-gradient(145deg, rgba(12, 25, 48, .96), rgba(7, 15, 31, .98));
+  border: 1px solid rgba(59, 130, 246, .24);
+  border-radius: 18px;
+  padding: 22px;
+  color: #e5efff;
+  margin-top: 22px;
+}
+.local-coach-header,.local-coach-heading,.coach-section-title,.coach-game-controls,
+.coach-chat-settings,.coach-message,.coach-input-area {
+  display: flex;
+  align-items: center;
+}
+.local-coach-header { justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.local-coach-heading { gap: 12px; }
+.local-coach-icon {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 13px; color: #67c7ff; background: rgba(37, 99, 235, .18);
+}
+.local-coach-heading h2 { margin: 0; font-size: 19px; }
+.local-coach-heading p,.coach-hint { margin: 4px 0 0; color: #8fa7c8; font-size: 12px; }
+.coach-status { font-size: 11px; color: #fbbf24; display: flex; align-items: center; gap: 7px; }
+.coach-status.online { color: #4ade80; }
+.status-dot,.coach-privacy-note span {
+  width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block;
+}
+.coach-game-loader {
+  margin-top: 20px; padding: 15px; border-radius: 13px;
+  background: rgba(30, 64, 110, .19); border: 1px solid rgba(96, 165, 250, .16);
+}
+.coach-section-title { gap: 8px; font-size: 13px; color: #c5ddff; }
+.coach-game-controls { gap: 9px; margin-top: 12px; }
+.coach-game-controls input,.coach-chat-settings select {
+  min-width: 0; background: #0a1428; color: #e5efff;
+  border: 1px solid #294466; border-radius: 9px; padding: 10px 12px;
+}
+.coach-game-controls select { flex: 1; min-width: 180px; background: #0a1428; color: #e5efff; border: 1px solid #294466; border-radius: 9px; padding: 10px 12px; }
+.coach-game-controls input { flex: 1; }
+.coach-game-controls button,.coach-input-area button {
+  border: 0; border-radius: 9px; padding: 10px 14px; display: flex;
+  align-items: center; justify-content: center; gap: 7px;
+  color: white; background: linear-gradient(110deg, #2563eb, #0891b2);
+  cursor: pointer; font-weight: 600;
+}
+.coach-game-controls button:disabled,.coach-input-area button:disabled { opacity: .55; cursor: not-allowed; }
+.coach-game-loaded { color: #4ade80; font-size: 12px; margin: 10px 0 0; }
+.coach-chat-settings { gap: 10px; margin: 17px 0; flex-wrap: wrap; font-size: 12px; color: #a9bdd9; }
+.coach-chat-settings select { padding: 7px 10px; }
+.context-attached { color: #67e8f9; margin-left: auto; }
+.coach-messages {
+  display: flex; flex-direction: column; gap: 14px; max-height: 390px;
+  overflow-y: auto; padding: 14px 2px;
+}
+.coach-message { align-items: flex-start; gap: 10px; }
+.coach-message.user { flex-direction: row-reverse; }
+.coach-message-avatar {
+  flex: 0 0 30px; height: 30px; display: grid; place-items: center;
+  border-radius: 10px; background: rgba(37, 99, 235, .2); color: #7dd3fc;
+}
+.coach-message.user .coach-message-avatar { background: rgba(217, 119, 6, .17); color: #fbbf24; }
+.coach-message-content {
+  max-width: 85%; white-space: pre-wrap; line-height: 1.6; font-size: 13px;
+  padding: 11px 14px; border-radius: 12px; background: rgba(30, 48, 75, .7);
+  overflow-wrap: anywhere;
+}
+.coach-message.user .coach-message-content { background: rgba(29, 78, 216, .24); }
+.coach-input-area { gap: 10px; align-items: stretch; }
+.coach-input-area textarea {
+  flex: 1; min-width: 0; resize: vertical; background: #091428; color: #e5efff;
+  border: 1px solid #294466; border-radius: 10px; padding: 12px; font: inherit;
+}
+.coach-input-area button { min-width: 85px; }
+.coach-error { color: #fca5a5; font-size: 12px; padding: 9px 0; }
+.coach-privacy-note { color: #7892b5; font-size: 11px; display: flex; align-items: center; gap: 7px; margin: 13px 0 0; }
+.coach-privacy-note span { color: #4ade80; }
+.spin { animation: coach-spin 1s linear infinite; }
+@keyframes coach-spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) {
+  .local-coach { padding: 15px; }
+  .coach-game-controls { align-items: stretch; flex-direction: column; }
+  .coach-input-area { flex-direction: column; }
+  .coach-input-area button { min-height: 42px; }
+}

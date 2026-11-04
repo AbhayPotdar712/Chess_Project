@@ -1,0 +1,44 @@
+
+.opponent-page{padding:28px 30px 36px;color:#e8f2ff;min-height:100%}
+.opponent-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.opponent-eyebrow{color:#43c8ff;font-size:10px;font-weight:800;letter-spacing:1.6px}
+.opponent-header h1{font-size:29px;margin:8px 0 5px;letter-spacing:-.7px}
+.opponent-header p{font-size:13px;color:#91a8c4;margin:0}
+.opponent-refresh{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #254b72;border-radius:9px;background:#10243b;color:#c6eaff;cursor:pointer}
+.opponent-refresh:disabled{opacity:.5}
+.opponent-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.opponent-metrics article{background:linear-gradient(145deg,#10243b,#0a192b);border:1px solid #1b3858;border-radius:13px;padding:17px;display:grid;gap:8px}
+.opponent-metrics svg{color:#38bdf8;width:19px;height:19px}
+.opponent-metrics span{font-size:11px;color:#91a8c4}
+.opponent-metrics strong{font-size:25px;color:#e8f5ff}
+.opponent-list-panel,.opponent-detail{background:linear-gradient(145deg,#10243b,#091727);border:1px solid #1b3858;border-radius:14px;padding:20px;margin-bottom:18px}
+.opponent-list-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.opponent-list-heading h2,.opponent-detail h2{font-size:17px;margin:0 0 5px}
+.opponent-list-heading p{font-size:11px;color:#849db8;margin:0}
+.opponent-search{display:flex;align-items:center;gap:8px;background:#081626;border:1px solid #294765;border-radius:8px;padding:0 10px;color:#7795b4}
+.opponent-search input{background:transparent;border:0;outline:0;color:#e8f2ff;padding:10px 0;width:190px}
+.opponent-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.opponent-filters button,.opponent-view,.opponent-detail-title button{border:1px solid #284661;background:#0b1c2e;color:#9eb5ce;padding:8px 12px;border-radius:7px;font-size:11px;cursor:pointer}
+.opponent-filters button.active{background:#0c4162;border-color:#168bc4;color:#bfeeff}
+.opponent-table-wrap{overflow-x:auto}
+.opponent-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+.opponent-table th{text-align:left;color:#7994b2;font-size:10px;font-weight:700;padding:12px 10px;border-bottom:1px solid #25405d}
+.opponent-table td{padding:13px 10px;border-bottom:1px solid #1a314a;color:#bdcfe2}
+.opponent-table tbody tr.selected{background:#12314a}
+.opponent-name{color:#e5f4ff!important;font-weight:700}
+.opponent-win{color:#4de0a2!important}.opponent-loss{color:#ff8492!important}
+.opponent-view{padding:6px 10px;color:#6fd5ff}
+.opponent-empty{padding:35px 10px;text-align:center;color:#8da7c2;font-size:12px}
+.opponent-detail{border-color:#23608a}
+.opponent-detail-title{display:flex;justify-content:space-between;align-items:center}
+.opponent-detail-title span{font-size:9px;color:#44c9ff;letter-spacing:1.4px;font-weight:800}
+.opponent-detail-title h2{margin-top:6px;font-size:21px}
+.opponent-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.opponent-detail-grid div{background:#091a2b;border:1px solid #1b3855;border-radius:9px;padding:13px}
+.opponent-detail-grid span{display:block;color:#819bb7;font-size:10px;margin-bottom:7px}
+.opponent-detail-grid strong{font-size:15px;color:#e6f5ff}
+.opponent-profile-link{display:inline-block;margin-top:16px;color:#59c9f1;text-decoration:none;font-size:13px}.opponent-profile-error{color:#ff9aa2;font-size:12px}
+.opponent-last-played,.opponent-footer{font-size:10px;color:#7993ae;margin-top:15px}
+.opponent-error{padding:12px;border:1px solid #85404b;background:#381b29;color:#ffacb5;border-radius:9px;margin-bottom:16px;font-size:12px}
+@media(max-width:850px){.opponent-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opponent-page{padding:18px 12px}.opponent-header{align-items:flex-start;flex-direction:column}.opponent-header h1{font-size:24px}.opponent-list-heading{align-items:flex-start;flex-direction:column;width:100%}.opponent-search{box-sizing:border-box;width:100%}.opponent-search input{width:100%}.opponent-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.opponent-list-panel{padding:13px}}

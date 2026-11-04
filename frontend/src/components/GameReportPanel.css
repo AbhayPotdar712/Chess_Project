@@ -1,0 +1,546 @@
+/* =========================================================
+   CYBER GRANDMASTER — GAME REPORT PANEL
+   Deep navy | Electric blue | Cyan | Gold accents
+   ========================================================= */
+
+.game-report {
+  width: 100%;
+  min-width: 0;
+  color: #e8f1ff;
+  animation: reportFadeIn 0.35s ease;
+}
+
+@keyframes reportFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+
+.report-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.report-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #42c8ff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.report-heading h2 {
+  margin: 0;
+  color: #f3f7ff;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.report-heading p {
+  margin: 8px 0 0;
+  color: #8fa6c7;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.report-engine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 10px;
+  background: rgba(14, 165, 233, 0.08);
+  color: #8bdcff;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.engine-indicator {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #31e6a0;
+  box-shadow: 0 0 10px rgba(49, 230, 160, 0.75);
+}
+
+/* Game search */
+
+.report-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid rgba(89, 135, 196, 0.17);
+  border-radius: 13px;
+  background: rgba(12, 27, 52, 0.72);
+}
+
+.report-search input {
+  width: 110px;
+  min-width: 90px;
+  padding: 10px 12px;
+  border: 1px solid rgba(106, 154, 216, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: #08162b;
+  color: #eaf4ff;
+  font: inherit;
+}
+
+.report-search input:focus {
+  border-color: #20baff;
+  box-shadow: 0 0 0 3px rgba(32, 186, 255, 0.12);
+}
+
+.report-search button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid rgba(50, 190, 255, 0.4);
+  border-radius: 8px;
+  background: linear-gradient(135deg, #087acb, #0755a9);
+  color: #fff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.report-search button:hover {
+  border-color: #55d5ff;
+  box-shadow: 0 0 18px rgba(26, 165, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+.report-search button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Metric cards */
+
+.report-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 26px;
+}
+
+.report-metric-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: 19px;
+  border: 1px solid rgba(83, 137, 207, 0.18);
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(17, 39, 73, 0.95),
+    rgba(9, 23, 45, 0.96)
+  );
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.report-metric-card::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #087bff, #3be2ff);
+  content: "";
+  opacity: 0.8;
+}
+
+.report-metric-card:hover {
+  border-color: rgba(50, 190, 255, 0.42);
+  transform: translateY(-3px);
+}
+
+.metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  margin-bottom: 13px;
+  border: 1px solid rgba(58, 189, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(14, 165, 233, 0.12);
+  color: #4ccaff;
+}
+
+.report-metric-card h3 {
+  margin: 0 0 7px;
+  color: #8fa6c7;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.report-metric-card strong {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #f2f7ff;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 750;
+  letter-spacing: -0.6px;
+}
+
+.report-metric-card p {
+  margin: 7px 0 0;
+  color: #6f87a9;
+  font-size: 0.73rem;
+}
+
+/* General sections */
+
+.report-section {
+  min-width: 0;
+  margin-bottom: 24px;
+  padding: 21px;
+  border: 1px solid rgba(83, 137, 207, 0.17);
+  border-radius: 14px;
+  background: rgba(10, 25, 48, 0.82);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.report-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+.report-section-heading h3 {
+  margin: 0;
+  color: #eaf3ff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.report-section-heading span {
+  color: #8299b9;
+  font-size: 0.78rem;
+}
+
+/* Player performance */
+
+.player-performance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.player-performance-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid rgba(83, 137, 207, 0.19);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 39, 72, 0.78),
+    rgba(9, 23, 44, 0.9)
+  );
+}
+
+.player-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.player-card-heading h3 {
+  margin: 0;
+  color: #dceaff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.player-card-heading span {
+  color: #8198b9;
+  font-size: 0.75rem;
+}
+
+.player-accuracy {
+  display: block;
+  color: #48caff;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.player-card-caption {
+  display: block;
+  margin-top: 4px;
+  color: #7e94b5;
+  font-size: 0.75rem;
+}
+
+.player-cpl {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(120, 158, 207, 0.13);
+  color: #91a7c5;
+  font-size: 0.78rem;
+}
+
+.player-cpl strong {
+  color: #e5efff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Move quality distribution */
+
+.quality-distribution {
+  display: grid;
+  gap: 15px;
+}
+
+.quality-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr) 35px;
+  align-items: center;
+  gap: 13px;
+}
+
+.quality-row > span:first-child {
+  color: #b2c4df;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.quality-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(105, 135, 176, 0.16);
+}
+
+.quality-track > div {
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #087bff, #38d5ff);
+  box-shadow: 0 0 10px rgba(41, 181, 255, 0.2);
+  transition: width 0.4s ease;
+}
+
+.quality-count {
+  color: #e6f1ff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Move table */
+
+.move-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(91, 137, 197, 0.15);
+  border-radius: 10px;
+  scrollbar-color: #24578d #0a1a30;
+  scrollbar-width: thin;
+}
+
+.move-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.move-table thead {
+  background: rgba(24, 54, 91, 0.75);
+}
+
+.move-table th {
+  padding: 13px 15px;
+  color: #9db5d7;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.move-table td {
+  padding: 13px 15px;
+  border-top: 1px solid rgba(91, 137, 197, 0.11);
+  color: #c5d5eb;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.move-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.move-table tbody tr:hover {
+  background: rgba(33, 111, 183, 0.1);
+}
+
+.move-table td:first-child {
+  color: #8299b9;
+  font-variant-numeric: tabular-nums;
+}
+
+.move-notation {
+  color: #f0f6ff;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-weight: 700;
+}
+
+.player-cell {
+  color: #a8c2e6;
+  font-size: 0.78rem;
+  text-transform: capitalize;
+}
+
+.move-quality {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid rgba(94, 153, 214, 0.2);
+  border-radius: 20px;
+  background: rgba(35, 78, 124, 0.2);
+  color: #b9d8ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Loading, error and empty states */
+
+.report-loading,
+.report-empty,
+.report-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 170px;
+  padding: 25px;
+  border: 1px solid rgba(83, 137, 207, 0.18);
+  border-radius: 13px;
+  background: rgba(10, 25, 48, 0.82);
+  color: #a9bdd9;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.report-error {
+  border-color: rgba(248, 113, 113, 0.25);
+  color: #ff9999;
+}
+
+.report-empty {
+  flex-direction: column;
+}
+
+.report-disclaimer {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-left: 3px solid rgba(245, 190, 77, 0.75);
+  border-radius: 0 8px 8px 0;
+  background: rgba(245, 190, 77, 0.06);
+  color: #a9b8cd;
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.spin {
+  animation: reportSpin 1s linear infinite;
+}
+
+@keyframes reportSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+  .report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .report-heading {
+    flex-direction: column;
+  }
+
+  .report-search {
+    align-items: stretch;
+  }
+
+  .report-search input {
+    flex: 1;
+  }
+
+  .report-search button {
+    width: 100%;
+  }
+
+  .report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .report-metric-card {
+    padding: 14px;
+  }
+
+  .report-section {
+    padding: 15px;
+  }
+
+  .player-performance {
+    grid-template-columns: 1fr;
+  }
+
+  .quality-row {
+    grid-template-columns: 85px minmax(0, 1fr) 25px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .report-metrics {
+    grid-template-columns: 1fr;
+  }
+}

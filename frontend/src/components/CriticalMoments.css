@@ -1,0 +1,208 @@
+.critical-moments {
+  margin-top: 22px;
+  padding: 24px;
+  border: 1px solid rgba(93, 157, 255, 0.16);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(13, 27, 51, 0.92), rgba(8, 17, 34, 0.96));
+  color: #e7efff;
+}
+
+.critical-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.critical-eyebrow {
+  color: #65b9ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.critical-header h2 {
+  margin: 7px 0 5px;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.critical-header p,
+.critical-empty p {
+  margin: 0;
+  color: #8fa4c4;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.critical-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.critical-total strong {
+  color: #fff;
+  font-size: 28px;
+}
+
+.critical-total span {
+  color: #8fa4c4;
+  font-size: 10px;
+}
+
+.critical-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.critical-count {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+}
+
+.critical-count span {
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.critical-count small {
+  color: #91a4c1;
+  font-size: 11px;
+}
+
+.critical-count.blunder span { color: #ff777f; }
+.critical-count.mistake span { color: #ffb45f; }
+.critical-count.inaccuracy span { color: #f2d36d; }
+
+.critical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.critical-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-left: 3px solid #e6c35e;
+  border-radius: 11px;
+  background: rgba(255,255,255,.025);
+}
+
+.critical-item.blunder { border-left-color: #ff777f; }
+.critical-item.mistake { border-left-color: #ffb45f; }
+.critical-item.inaccuracy { border-left-color: #e6c35e; }
+
+.critical-move-number {
+  min-width: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.critical-move-number span {
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.critical-move-number small {
+  color: #8298b8;
+  font-size: 9px;
+  text-transform: capitalize;
+}
+
+.critical-move-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.critical-move-heading,
+.critical-move-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.critical-move-heading strong {
+  font-size: 12px;
+}
+
+.critical-item.blunder .critical-move-heading strong { color: #ff858c; }
+.critical-item.mistake .critical-move-heading strong { color: #ffbd70; }
+.critical-item.inaccuracy .critical-move-heading strong { color: #f2d879; }
+
+.critical-move-heading > span {
+  color: #d5e2f8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.critical-move-values {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  color: #91a4c1;
+  font-size: 11px;
+}
+
+.critical-move-values strong {
+  color: #e8f0ff;
+}
+
+.critical-empty {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid rgba(65, 205, 153, .18);
+  border-radius: 12px;
+  background: rgba(65, 205, 153, .045);
+}
+
+.critical-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(65, 205, 153, .12);
+  color: #55d6a5;
+  font-size: 18px;
+}
+
+.critical-empty strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #a5f0d0;
+  font-size: 12px;
+}
+
+.critical-footnote {
+  margin: 16px 0 0;
+  color: #7186a6;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .critical-moments { padding: 17px; }
+  .critical-summary { gap: 7px; }
+  .critical-count { padding: 11px 9px; }
+  .critical-move-heading,
+  .critical-move-values { align-items: flex-start; }
+}

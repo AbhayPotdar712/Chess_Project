@@ -66,7 +66,7 @@ function App() {
   const [primaryPlayerUsername, setPrimaryPlayerUsername] = useState('')
   const [playerSearchText, setPlayerSearchText] = useState(DEFAULT_USERNAME)
   const [searchingPlayer, setSearchingPlayer] = useState(false)
-  const [loginSyncMode, setLoginSyncMode] = useState<'recent' | 'full'>('full')
+  const [loginSyncMode, setLoginSyncMode] = useState<'recent' | 'full'>('recent')
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false)
   const [dashboardDataVersion, setDashboardDataVersion] = useState(0)
   const [playerSearchMessage, setPlayerSearchMessage] = useState('')
@@ -134,14 +134,19 @@ function App() {
     return () => controller.abort()
   }, [primaryPlayerUsername])
 
-  async function runArchiveSync(username: string, mode: 'recent' | 'full', displayName?: string | null) {
-    const planResponse = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync-plan?mode=${mode}`)
+  async function runArchiveSync(username: string, mode: 'recent' | 'full', displayName?: string | null, skipRecent = false) {
+    const planResponse = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync-plan?mode=${mode}&skip_recent=${skipRecent}`)
     const planData = await planResponse.json()
     if (!planResponse.ok) throw new Error(planData.detail || `Unable to prepare game sync (${planResponse.status}).`)
 
     const months = planData.months as Array<{ year: number; month: number }>
     if (!months.length) {
-      setPlayerSearchMessage(`${displayName || username}: all available game archives are already synced.`)
+      if (mode === 'recent') {
+        setPlayerSearchMessage(`${displayName || username}: latest 3 months are ready. Checking older history in the background…`)
+        await runArchiveSync(username, 'full', displayName, true)
+      } else {
+        setPlayerSearchMessage(`${displayName || username}: full game history is up to date.`)
+      }
       return
     }
 
@@ -150,7 +155,8 @@ function App() {
     let failed = 0
     for (const [index, archive] of months.entries()) {
       const label = `${archive.year}-${String(archive.month).padStart(2, '0')}`
-      setPlayerSearchMessage(`${displayName || username}: syncing archive ${index + 1} of ${months.length} (${label})…`)
+      const stage = mode === 'recent' ? 'Recent archives' : 'Full history'
+      setPlayerSearchMessage(`${displayName || username}: ${stage} · ${index + 1} of ${months.length} months (${label})…`)
       const response = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync/${archive.year}/${archive.month}`, { method: 'POST' })
       const result = await response.json()
       if (!response.ok) throw new Error(result.detail || `Sync failed for ${label} (${response.status}).`)
@@ -165,8 +171,13 @@ function App() {
     const cachedNote = Number(planData.cached_months_skipped || 0)
       ? ` ${planData.cached_months_skipped} older months were already cached.`
       : ''
-    setPlayerSearchMessage(`${displayName || username}: checked ${months.length} archive months; imported ${imported} games; ${skipped} already existed; ${failed} failed.${cachedNote}`)
     setDashboardDataVersion(version => version + 1)
+    if (mode === 'recent') {
+      setPlayerSearchMessage(`${displayName || username}: latest 3 months are ready (${imported} new games). Continuing with older history in the background…`)
+      await runArchiveSync(username, 'full', displayName, true)
+      return
+    }
+    setPlayerSearchMessage(`${displayName || username}: full history checked ${months.length} additional months; imported ${imported} games; ${skipped} already existed; ${failed} failed.${cachedNote} Full history is up to date.`)
   }
 
   async function syncWorkspacePlayer(inputUsername: string, refreshCurrent = false, establishLoginPlayer = false, mode: 'recent' | 'full' = 'recent') {
@@ -220,7 +231,7 @@ function App() {
       if (!establishLoginPlayer) prepareDashboard()
       setPlayerSearchMessage(mode === 'full'
         ? `Profile loaded. Full game history is syncing in the background; previously synced months will be reused.`
-        : `Profile loaded. The latest game archives are syncing in the background.`)
+        : `Profile loaded. The latest 3 months are syncing first; full history will continue in the background.`)
 
       void runArchiveSync(username, mode, player.display_name).catch(error => {
         setPlayerSearchMessage(error instanceof Error
@@ -458,8 +469,8 @@ function App() {
             />
             <label htmlFor="workspace-login-sync-mode">Game history</label>
             <select id="workspace-login-sync-mode" value={loginSyncMode} onChange={event => setLoginSyncMode(event.target.value as 'recent' | 'full')} disabled={searchingPlayer}>
-              <option value="full">Full history · sync in background (default)</option>
-              <option value="recent">Quick start · latest 3 months</option>
+              <option value="recent">Latest 3 months, then full history in background (default)</option>
+              <option value="full">Full history in background</option>
             </select>
             <button type="submit" disabled={searchingPlayer}>
               {searchingPlayer ? <RefreshCw size={16} className="workspace-search-spin" /> : <Search size={16} />}

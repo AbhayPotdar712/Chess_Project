@@ -27,6 +27,7 @@ router = APIRouter(
 async def get_player_sync_plan(
     username: str,
     mode: str = Query("recent", pattern="^(recent|full)$"),
+    skip_recent: bool = Query(False),
     db: Session = Depends(get_db),
 ):
     """Return a list of archive months to sync, excluding cached history."""
@@ -61,12 +62,17 @@ async def get_player_sync_plan(
         months = (
             all_months[:3]
             if mode == "recent"
-            else [month_key for month_key in all_months if month_key in recent_months or month_key not in cached_months]
+            else [
+                month_key for month_key in all_months
+                if (not skip_recent or month_key not in recent_months)
+                and (month_key in recent_months or month_key not in cached_months)
+            ]
         )
 
         return {
             "username": username,
             "mode": mode,
+            "skip_recent": skip_recent,
             "months": [{"year": year, "month": month} for year, month in months],
             "cached_months_skipped": cached_months_skipped,
         }

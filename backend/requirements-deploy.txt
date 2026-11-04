@@ -1,0 +1,10 @@
+# Runtime-only backend dependencies. The root requirements.txt also includes
+# local analytics and development/test tools that are not needed on Render.
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+SQLAlchemy==2.1.8
+psycopg[binary]==3.3.7
+pydantic-settings==2.16.2
+python-dotenv==1.2.4
+httpx==0.28.1
+python-chess==1.999

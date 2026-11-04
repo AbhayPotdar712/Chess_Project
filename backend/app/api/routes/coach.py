@@ -10,6 +10,11 @@ router = APIRouter(prefix="/api/coach", tags=["AI Chess Coach"])
 
 OLLAMA_URL = settings.OLLAMA_URL
 OLLAMA_MODEL = settings.OLLAMA_MODEL
+OLLAMA_HEADERS = (
+    {"Authorization": f"Bearer {settings.OLLAMA_API_KEY}"}
+    if settings.OLLAMA_API_KEY
+    else {}
+)
 
 
 class CoachRequest(BaseModel):
@@ -21,7 +26,7 @@ class CoachRequest(BaseModel):
 class CoachResponse(BaseModel):
     answer: str
     model: str
-    provider: str = "Ollama (local)"
+    provider: str = "Ollama"
 
 
 SYSTEM_PROMPT = """
@@ -48,7 +53,7 @@ async def coach_status():
     """Check whether the local Ollama service and configured model are available."""
     try:
         async with httpx.AsyncClient(timeout=8.0) as client:
-            response = await client.get(f"{OLLAMA_URL}/api/tags")
+            response = await client.get(f"{OLLAMA_URL}/api/tags", headers=OLLAMA_HEADERS)
             response.raise_for_status()
             data = response.json()
 
@@ -113,6 +118,7 @@ async def ask_chess_coach(request: CoachRequest):
             response = await client.post(
                 f"{OLLAMA_URL}/api/chat",
                 json=payload,
+                headers=OLLAMA_HEADERS,
             )
 
         if response.status_code == 404:
@@ -165,7 +171,7 @@ async def ask_chess_coach(request: CoachRequest):
     except httpx.ConnectError:
         raise HTTPException(
             status_code=503,
-            detail="Ollama is not running. Start it with: brew services start ollama",
+            detail="Ollama is unreachable. Check OLLAMA_URL and, for Ollama Cloud, configure OLLAMA_API_KEY.",
         )
 
     except httpx.HTTPError:

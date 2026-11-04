@@ -43,6 +43,10 @@ The API docs are at `http://localhost:8000/docs`; Vite normally serves the UI at
 
 After setup, `scripts/start_local.sh` starts PostgreSQL, Ollama, the API, and the frontend in one terminal. Stop the foreground processes with Ctrl+C.
 
+## Free hosted deployment
+
+See [the free deployment guide](docs/FREE_DEPLOYMENT.md) for Cloudflare Pages, Render, and Supabase setup, including their free-tier limits and optional Ollama Cloud configuration.
+
 ## Chess.com sync and settings
 
 Open **Settings** in the application to set the Chess.com username and automatic sync interval. Automatic sync checks the latest two monthly archives and safely skips games already imported. The API must stay running for scheduled syncs; the Settings page also supports a manual **Sync now**. Imported game lists and analytics refresh in the app every minute while open. Chess.com provides monthly archives, so updates are periodic rather than instant push notifications. The local database must have migration `003_automatic_sync_settings.sql` applied.

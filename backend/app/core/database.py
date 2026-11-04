@@ -11,7 +11,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     OLLAMA_URL: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "qwen2.5:3b"
+    OLLAMA_API_KEY: str | None = None
     STOCKFISH_PATH: str | None = None
+    FRONTEND_ORIGINS: str = "http://localhost:5173,http://localhost:5174"
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[2] / ".env",
@@ -24,6 +26,8 @@ settings = Settings()
 engine = create_engine(
     settings.DATABASE_URL,
     pool_pre_ping=True,
+    pool_size=2,
+    max_overflow=0,
 )
 
 SessionLocal = sessionmaker(

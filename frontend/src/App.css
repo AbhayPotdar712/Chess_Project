@@ -219,7 +219,8 @@
 }
 .panel::before { content: ''; position: absolute; inset: 0 auto auto 20px; width: 52px; height: 1px; background: linear-gradient(90deg, #19bff4, transparent); opacity: .65; }
 .rating-panel { min-height: 275px; }
-.phase-panel, .dna-panel { min-height: 275px; }
+.phase-panel { min-height: 275px; }
+.dna-panel { grid-column: span 2; align-self: start; min-height: 390px; }
 .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .panel-heading-main { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .panel-heading-icon { color: #22c6f4; display: grid; place-items: center; }
@@ -241,10 +242,10 @@
 .phase-row > strong { color: #b7d9e9; font: 10px 'DM Mono', monospace; text-align: right; }
 .phase-foot { display: flex; align-items: center; gap: 7px; margin-top: 28px; color: #627e91; font-size: 8px; }
 .tiny-blue-dot { width: 5px; height: 5px; background: #1ebcf0; box-shadow: 0 0 7px #1ebcf0; }
-.radar-wrap { height: 190px; margin-top: 4px; }
-.dna-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 3px; color: #7892a5; font: 8px 'DM Mono', monospace; letter-spacing: .7px; }
-.dna-score { color: #32c8f2; font-size: 14px; }
-.dna-score span { color: #6c8295; font-size: 9px; }
+.radar-wrap { height: 300px; margin-top: 9px; }
+.dna-foot { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px 0; color: #7892a5; font: 10px 'DM Mono', monospace; letter-spacing: .7px; }
+.dna-score { color: #32c8f2; font-size: 18px; }
+.dna-score span { color: #6c8295; font-size: 11px; }
 
 /* Recent games */
 .games-panel { min-height: 260px; }
@@ -268,14 +269,14 @@
 /* Opening insights */
 .openings-panel { min-height: 260px; }
 .opening-content { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
-.donut-wrap { position: relative; width: 48%; max-width: 155px; height: 160px; flex: 0 0 auto; }
+.donut-wrap { position: relative; width: 48%; max-width: 230px; height: 230px; flex: 0 0 auto; }
 .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-.donut-center strong { color: #eaf6fc; font-size: 23px; letter-spacing: -1px; }
-.donut-center span { margin-top: 2px; color: #6e879a; font: 8px 'DM Mono', monospace; letter-spacing: 1px; }
+.donut-center strong { color: #eaf6fc; font-size: 30px; letter-spacing: -1px; }
+.donut-center span { margin-top: 3px; color: #6e879a; font: 10px 'DM Mono', monospace; letter-spacing: 1px; }
 .opening-legend { display: flex; flex: 1; flex-direction: column; gap: 13px; min-width: 0; }
-.legend-row { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; align-items: center; gap: 7px; color: #9aafbf; font-size: 8px; }
-.legend-row strong { color: #d3e2ec; font: 9px 'DM Mono', monospace; }
-.legend-dot { width: 7px; height: 7px; border-radius: 50%; }
+.legend-row { display: grid; grid-template-columns: 9px minmax(0, 1fr) auto; align-items: center; gap: 9px; color: #9aafbf; font-size: 11px; }
+.legend-row strong { color: #d3e2ec; font: 11px 'DM Mono', monospace; }
+.legend-dot { width: 9px; height: 9px; border-radius: 50%; }
 
 /* AI Coach */
 .coach-panel { grid-column: 1 / -1; min-height: 225px; }
@@ -315,9 +316,10 @@
 /* Responsive */
 @media (min-width: 1500px) {
   .dashboard-content { padding-top: 40px; }
-  .rating-panel, .phase-panel, .dna-panel { min-height: 300px; }
+  .rating-panel, .phase-panel { min-height: 300px; }
   .rating-chart { height: 185px; }
-  .radar-wrap { height: 210px; }
+  .dna-panel { min-height: 420px; }
+  .radar-wrap { height: 300px; }
 }
 @media (max-width: 1180px) {
   .sidebar { width: 218px; }
@@ -325,10 +327,8 @@
   .dashboard-content { padding-inline: 23px; }
   .topbar { padding-inline: 23px; }
   .main-grid { grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr); }
-  .dna-panel { grid-column: 2; grid-row: 1; }
-  .phase-panel { grid-column: 2; grid-row: 2; }
-  .games-panel { grid-column: 1; }
-  .openings-panel { grid-column: 2; }
+  .dna-panel { grid-column: 1 / -1; grid-row: auto; }
+  .phase-panel, .games-panel, .openings-panel { grid-column: auto; grid-row: auto; }
   .coach-panel { grid-column: 1 / -1; }
   .metric-card { padding: 14px 11px; gap: 8px; }
   .metric-icon { width: 32px; height: 32px; }
@@ -363,7 +363,8 @@
   .rating-chart { height: 180px; }
   .phase-list { margin-top: 24px; gap: 19px; }
   .phase-foot { margin-top: 22px; }
-  .radar-wrap { height: 220px; }
+  .dna-panel { min-height: 350px; }
+  .radar-wrap { height: 250px; }
   .games-panel, .openings-panel { min-height: 235px; }
   .coach-panel { padding-bottom: 17px; }
   .improvement-list { grid-template-columns: 1fr; }
@@ -377,8 +378,8 @@
   .metric-value { font-size: 19px; }
   .metric-change small { display: none; }
   .opening-content { gap: 2px; }
-  .donut-wrap { width: 43%; }
-  .legend-row { gap: 5px; font-size: 7px; }
+  .donut-wrap { width: 43%; height: 190px; }
+  .legend-row { gap: 5px; font-size: 9px; }
 }
 
 /* Live Stockfish phase analytics */
@@ -459,7 +460,7 @@
 .opening-data-note {
   margin-top: 10px;
   color: #71879a;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 

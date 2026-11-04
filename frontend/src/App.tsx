@@ -646,30 +646,6 @@ function App() {
                 </div>
               </div>
 
-              <div className="panel dna-panel">
-                <PanelHeading icon={Crosshair} title="Player DNA" subtitle="Your playing profile" />
-                <div className="radar-wrap">
-                  {dnaData.length >= 3 ? (
-                    <Suspense fallback={<div className="chart-loading">Loading chart…</div>}>
-                      <PlayerDnaRadarChart data={dnaData} />
-                    </Suspense>
-                  ) : (
-                    <div className="dna-empty">
-                      {playerDnaError || (playerDna ? 'More analyzed data is needed to build this profile.' : 'Loading Player DNA...')}
-                    </div>
-                  )}
-                </div>
-                <div className="dna-foot">
-                  <span>DATA-BASED PROFILE</span>
-                  <span className="dna-score">
-                    {playerDna
-                      ? `${playerDna.analyzed_moves.toLocaleString()}`
-                      : '--'}
-                    <span> analyzed moves</span>
-                  </span>
-                </div>
-              </div>
-
               <div className="panel games-panel">
                 <PanelHeading icon={Gamepad2} title="Recent games" subtitle="Your latest encounters">
                   <button className="text-action" onClick={() => setActivePage('Game History')}>View all <ArrowUpRight size={14} /></button>
@@ -734,6 +710,30 @@ function App() {
                     {openingAnalyticsError || 'Loading opening statistics...'}
                   </div>
                 )}
+              </div>
+
+              <div className="panel dna-panel">
+                <PanelHeading icon={Crosshair} title="Player DNA" subtitle="Your playing profile" />
+                <div className="radar-wrap">
+                  {dnaData.length >= 3 ? (
+                    <Suspense fallback={<div className="chart-loading">Loading chart…</div>}>
+                      <PlayerDnaRadarChart data={dnaData} />
+                    </Suspense>
+                  ) : (
+                    <div className="dna-empty">
+                      {playerDnaError || (playerDna ? 'More analyzed data is needed to build this profile.' : 'Loading Player DNA...')}
+                    </div>
+                  )}
+                </div>
+                <div className="dna-foot">
+                  <span>DATA-BASED PROFILE</span>
+                  <span className="dna-score">
+                    {playerDna
+                      ? `${playerDna.analyzed_moves.toLocaleString()}`
+                      : '--'}
+                    <span> analyzed moves</span>
+                  </span>
+                </div>
               </div>
 
               <div className="panel coach-panel">

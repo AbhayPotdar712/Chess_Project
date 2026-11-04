@@ -21,6 +21,7 @@ PHASES = {
         "max_move": None,
     },
 }
+MATE_SCORE_CP = 100_000
 
 
 def calculate_accuracy(cp_losses: list[int]) -> float | None:
@@ -34,6 +35,37 @@ def calculate_accuracy(cp_losses: list[int]) -> float | None:
     ]
 
     return round(sum(scores) / len(scores), 2)
+
+
+def _score_as_cp(score_cp: int | None, mate_in: int | None) -> int | None:
+    """Convert a signed mate distance to Stockfish's centipawn score scale."""
+    if mate_in is not None:
+        # A mate distance of zero is emitted for an already-finished position;
+        # this codebase doesn't retain the winner there, so its sign is unknown.
+        if mate_in == 0:
+            return None
+        sign = 1 if mate_in > 0 else -1
+        return sign * (MATE_SCORE_CP - abs(mate_in))
+    return int(score_cp) if score_cp is not None else None
+
+
+def _row_cp_loss(row) -> int | None:
+    """Return saved CPL, deriving it from stored mate scores when necessary."""
+    if row["cp_loss"] is not None:
+        return max(0, int(row["cp_loss"]))
+
+    before = _score_as_cp(row["score_cp"], row["mate_in"])
+    after = _score_as_cp(row["score_after_cp"], row["mate_after_in"])
+    if before is None or after is None:
+        return None
+
+    if row["color"] == "white":
+        loss = before - after
+    elif row["color"] == "black":
+        loss = after - before
+    else:
+        return None
+    return max(0, loss)
 
 
 def get_player_phase_analytics(
@@ -62,6 +94,10 @@ def get_player_phase_analytics(
                 m.move_number,
                 LOWER(m.color) AS color,
                 e.cp_loss,
+                e.score_cp,
+                e.score_after_cp,
+                e.mate_in,
+                e.mate_after_in,
                 e.depth
             FROM games AS g
             INNER JOIN moves AS m
@@ -109,13 +145,14 @@ def get_player_phase_analytics(
 
         phase = phase_results[phase_key]
 
-        if row["cp_loss"] is None:
+        cp_loss = _row_cp_loss(row)
+        if cp_loss is None:
             continue
 
         phase["moves_analyzed"] += 1
         phase["games_analyzed"].add(row["game_id"])
         phase["cp_losses"].append(
-            max(0, int(row["cp_loss"]))
+            cp_loss
         )
 
         if row["depth"] is not None:
@@ -151,6 +188,10 @@ def get_player_phase_analytics(
         "username": player["username"],
         "metric": "Custom exponential CPL accuracy",
         "formula": "Average of 100 * exp(-CPL / 150)",
+        "mate_score_note": (
+            "Saved mate scores are converted to centipawn-equivalent scores "
+            f"using a {MATE_SCORE_CP} CP mate-score constant."
+        ),
         "phase_definitions": {
             "opening": "Moves 1-10",
             "middlegame": "Moves 11-30",
@@ -165,6 +206,8 @@ def get_player_phase_analytics(
         "phases": phases,
         "data_note": (
             "Only moves with saved Stockfish evaluations are included. "
+            "Mate scores are converted to centipawn-equivalent scores; "
+            "terminal mate rows with unknown winner are excluded. "
             "Games without analysis are excluded."
         ),
     }

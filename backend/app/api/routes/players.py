@@ -1,13 +1,13 @@
 
 import httpx
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from starlette.concurrency import run_in_threadpool
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.models import Player
+from app.models import Game, Player
 
 from app.services.chesscom import (
     get_player_profile,
@@ -24,8 +24,12 @@ router = APIRouter(
 
 
 @router.post("/{username}/sync")
-async def sync_player_workspace(username: str, db: Session = Depends(get_db)):
-    """Import all public Chess.com monthly archives for Workspace player search."""
+async def sync_player_workspace(
+    username: str,
+    mode: str = Query("recent", pattern="^(recent|full)$"),
+    db: Session = Depends(get_db),
+):
+    """Import recent archives quickly or fill uncached archive history."""
     username = normalize_username(username)
     try:
         profile = await get_player_profile(username)
@@ -40,7 +44,25 @@ async def sync_player_workspace(username: str, db: Session = Depends(get_db)):
                 continue
             if year >= 2000 and 1 <= month <= 12:
                 months.append((year, month))
-        months = list(dict.fromkeys(months))
+        months = sorted(set(months), reverse=True)
+        available_months = len(months)
+        recent_months = set(months[:3])
+        if mode == "recent":
+            months = months[:3]
+
+        existing_dates = db.scalars(
+            select(Game.played_at)
+            .join(
+                Player,
+                or_(Game.white_player_id == Player.id, Game.black_player_id == Player.id),
+            )
+            .where(Player.username == username, Game.played_at.is_not(None))
+        ).all()
+        cached_months = {(played_at.year, played_at.month) for played_at in existing_dates}
+        if mode == "full":
+            months = [month for month in months if month in recent_months or month not in cached_months]
+
+        archives_to_fetch = len(months)
         imported = skipped = failed = 0
         for year, month in months:
             games = await get_monthly_games(username, year, month)
@@ -49,9 +71,11 @@ async def sync_player_workspace(username: str, db: Session = Depends(get_db)):
             skipped += summary["skipped"]
             failed += summary["failed"]
         return {
-            "message": "Player profile and available game archives are ready in Workspace.",
+            "message": "Chess.com archive sync finished.",
             "player": saved_profile,
-            "archives_checked": len(months),
+            "mode": mode,
+            "archives_checked": archives_to_fetch,
+            "archives_skipped_from_cache": max(0, available_months - archives_to_fetch) if mode == "full" else 0,
             "imported": imported,
             "skipped": skipped,
             "failed": failed,

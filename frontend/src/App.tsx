@@ -66,6 +66,7 @@ function App() {
   const [primaryPlayerUsername, setPrimaryPlayerUsername] = useState('')
   const [playerSearchText, setPlayerSearchText] = useState(DEFAULT_USERNAME)
   const [searchingPlayer, setSearchingPlayer] = useState(false)
+  const [loginSyncMode, setLoginSyncMode] = useState<'recent' | 'full'>('recent')
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false)
   const [dashboardDataVersion, setDashboardDataVersion] = useState(0)
   const [playerSearchMessage, setPlayerSearchMessage] = useState('')
@@ -133,7 +134,7 @@ function App() {
     return () => controller.abort()
   }, [primaryPlayerUsername])
 
-  async function syncWorkspacePlayer(inputUsername: string, refreshCurrent = false, establishLoginPlayer = false) {
+  async function syncWorkspacePlayer(inputUsername: string, refreshCurrent = false, establishLoginPlayer = false, mode: 'recent' | 'full' = 'recent') {
     const username = inputUsername.trim().toLowerCase()
     if (!username || username.length > 100 || /\s/.test(username)) {
       setPlayerSearchError('Enter a valid Chess.com username.')
@@ -144,12 +145,14 @@ function App() {
     else setSearchingPlayer(true)
     setPlayerSearchError('')
     setPlayerSearchMessage(refreshCurrent
-      ? `Refreshing ${username} from Chess.com and syncing available games…`
-      : 'Fetching the Chess.com profile and importing available games…')
+      ? `Refreshing ${username} from Chess.com…`
+      : 'Checking the Chess.com profile…')
     try {
-      const response = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync`, { method: 'POST' })
+      const response = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}`)
       const data = await response.json()
       if (!response.ok) throw new Error(data.detail || `Player search failed (${response.status}).`)
+      const player = data.player as PrimaryPlayerProfile
+      setPrimaryProfile(player)
       setActiveWorkspacePlayer(username)
       setPlayerUsername(username)
       if (establishLoginPlayer) setPrimaryPlayerUsername(username)
@@ -170,7 +173,20 @@ function App() {
       setRecentGamesError('')
       setRecentGamesLoading(true)
       setDashboardDataVersion(version => version + 1)
-      setPlayerSearchMessage(`${data.player?.display_name || username}: imported ${data.imported} new games; ${data.skipped} were already saved; ${data.failed} could not be imported. Checked ${data.archives_checked} archive months.`)
+      setPlayerSearchMessage(mode === 'full'
+        ? `Profile loaded. Full game history is syncing in the background; previously synced months will be reused.`
+        : `Profile loaded. The latest game archives are syncing in the background.`)
+
+      void fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync?mode=${mode}`, { method: 'POST' })
+        .then(async syncResponse => {
+          const syncData = await syncResponse.json()
+          if (!syncResponse.ok) throw new Error(syncData.detail || `Game sync failed (${syncResponse.status}).`)
+          setPlayerSearchMessage(`${player.display_name || username}: synced ${syncData.archives_checked} archive months; imported ${syncData.imported} new games. ${syncData.archives_skipped_from_cache ? `${syncData.archives_skipped_from_cache} older months were already cached.` : ''}`)
+          setDashboardDataVersion(version => version + 1)
+        })
+        .catch(error => {
+          setPlayerSearchMessage(error instanceof Error ? `Profile loaded, but game sync failed: ${error.message}` : 'Profile loaded, but game sync failed.')
+        })
     } catch (error) {
       setPlayerSearchMessage('')
       setPlayerSearchError(error instanceof Error ? error.message : 'Unable to load this Chess.com player.')
@@ -387,8 +403,8 @@ function App() {
           <div className="workspace-login-brand"><span>♞</span><div>CHESS<span>INTELLIGENCE</span></div></div>
           <div className="workspace-login-eyebrow">PUBLIC CHESS.COM PLAYER DATA</div>
           <h1>Open your chess workspace</h1>
-          <p>Enter a Chess.com username to load the player profile, sync public game archives, and open the analytics dashboard.</p>
-          <form onSubmit={event => { event.preventDefault(); void syncWorkspacePlayer(playerSearchText, false, true); }}>
+          <p>Enter a Chess.com username to open the analytics dashboard. Game archives sync in the background.</p>
+          <form onSubmit={event => { event.preventDefault(); void syncWorkspacePlayer(playerSearchText, false, true, loginSyncMode); }}>
             <label htmlFor="workspace-login-username">Chess.com username</label>
             <input
               id="workspace-login-username"
@@ -399,9 +415,14 @@ function App() {
               maxLength={100}
               required
             />
+            <label htmlFor="workspace-login-sync-mode">Game history</label>
+            <select id="workspace-login-sync-mode" value={loginSyncMode} onChange={event => setLoginSyncMode(event.target.value as 'recent' | 'full')} disabled={searchingPlayer}>
+              <option value="recent">Quick start · latest 3 months</option>
+              <option value="full">Full history · sync in background</option>
+            </select>
             <button type="submit" disabled={searchingPlayer}>
               {searchingPlayer ? <RefreshCw size={16} className="workspace-search-spin" /> : <Search size={16} />}
-              {searchingPlayer ? 'Syncing games…' : 'Continue to dashboard'}
+              {searchingPlayer ? 'Loading profile…' : 'Continue to dashboard'}
             </button>
           </form>
           {(playerSearchMessage || playerSearchError) && (

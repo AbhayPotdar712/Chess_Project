@@ -59,6 +59,26 @@ const navigation: NavItem[] = [
 
 const DEFAULT_USERNAME = 'the_morningstar07'
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api').replace(/\/$/, '')
+const ARCHIVE_PROGRESS_KEY = 'chess-archive-sync-progress'
+
+type ArchiveSyncProgress = {
+  username: string
+  total: number
+  synced: number
+  remaining: number
+  percent: number
+  status: 'syncing' | 'complete' | 'idle' | 'failed'
+  updatedAt: string
+}
+
+function readArchiveProgress(): ArchiveSyncProgress | null {
+  try {
+    const saved = localStorage.getItem(ARCHIVE_PROGRESS_KEY)
+    return saved ? JSON.parse(saved) as ArchiveSyncProgress : null
+  } catch {
+    return null
+  }
+}
 
 function App() {
   const [hasEnteredWorkspace, setHasEnteredWorkspace] = useState(false)
@@ -69,6 +89,7 @@ function App() {
   const [loginSyncMode, setLoginSyncMode] = useState<'recent' | 'full'>('recent')
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false)
   const [dashboardDataVersion, setDashboardDataVersion] = useState(0)
+  const [archiveSyncProgress, setArchiveSyncProgress] = useState<ArchiveSyncProgress | null>(readArchiveProgress)
   const [playerSearchMessage, setPlayerSearchMessage] = useState('')
   const [playerSearchError, setPlayerSearchError] = useState('')
   const [activePage, setActivePage] = useState('Dashboard')
@@ -96,6 +117,23 @@ function App() {
     ? primaryPlayerUsername.slice(0, 2).toUpperCase()
     : 'CH'
   const displayedPrimaryProfile = primaryProfile?.username === primaryPlayerUsername ? primaryProfile : null
+
+  function updateArchiveProgress(username: string, total: number, synced: number, status: ArchiveSyncProgress['status']) {
+    const safeTotal = Math.max(0, total)
+    const safeSynced = Math.min(safeTotal, Math.max(0, synced))
+    const progress: ArchiveSyncProgress = {
+      username,
+      total: safeTotal,
+      synced: safeSynced,
+      remaining: Math.max(0, safeTotal - safeSynced),
+      percent: safeTotal ? Math.round(safeSynced / safeTotal * 100) : 100,
+      status,
+      updatedAt: new Date().toISOString(),
+    }
+    setArchiveSyncProgress(progress)
+    localStorage.setItem(ARCHIVE_PROGRESS_KEY, JSON.stringify(progress))
+    window.dispatchEvent(new Event('chess-archive-sync-progress-updated'))
+  }
 
   useEffect(() => {
     const refreshConfiguredPlayer = () => {
@@ -140,11 +178,16 @@ function App() {
     if (!planResponse.ok) throw new Error(planData.detail || `Unable to prepare game sync (${planResponse.status}).`)
 
     const months = planData.months as Array<{ year: number; month: number }>
+    const totalMonths = Number(planData.total_archive_months || 0)
+    const syncedMonthKeys = new Set<string>((planData.cached_months || []).map((month: { year: number; month: number }) => `${month.year}-${month.month}`))
+    const syncProgress = () => updateArchiveProgress(username, totalMonths, syncedMonthKeys.size, 'syncing')
+    syncProgress()
     if (!months.length) {
       if (mode === 'recent') {
         setPlayerSearchMessage(`${displayName || username}: latest 3 months are ready. Checking older history in the background…`)
         await runArchiveSync(username, 'full', displayName, true)
       } else {
+        updateArchiveProgress(username, totalMonths, totalMonths, 'complete')
         setPlayerSearchMessage(`${displayName || username}: full game history is up to date.`)
       }
       return
@@ -163,6 +206,8 @@ function App() {
       imported += Number(result.imported || 0)
       skipped += Number(result.skipped || 0)
       failed += Number(result.failed || 0)
+      syncedMonthKeys.add(`${archive.year}-${archive.month}`)
+      syncProgress()
       if ((index + 1) % 3 === 0 || index === months.length - 1) {
         setDashboardDataVersion(version => version + 1)
       }
@@ -177,6 +222,7 @@ function App() {
       await runArchiveSync(username, 'full', displayName, true)
       return
     }
+    updateArchiveProgress(username, totalMonths, totalMonths, 'complete')
     setPlayerSearchMessage(`${displayName || username}: full history checked ${months.length} additional months; imported ${imported} games; ${skipped} already existed; ${failed} failed.${cachedNote} Full history is up to date.`)
   }
 
@@ -234,6 +280,10 @@ function App() {
         : `Profile loaded. The latest 3 months are syncing first; full history will continue in the background.`)
 
       void runArchiveSync(username, mode, player.display_name).catch(error => {
+        const lastProgress = readArchiveProgress()
+        if (lastProgress?.username === username) {
+          updateArchiveProgress(username, lastProgress.total, lastProgress.synced, 'failed')
+        }
         setPlayerSearchMessage(error instanceof Error
           ? `Profile loaded, but game sync stopped: ${error.message}`
           : 'Profile loaded, but game sync stopped. Retry full history to continue.')
@@ -879,7 +929,7 @@ function App() {
           </Suspense>
         ) : activePage === 'Settings' ? (
           <Suspense fallback={<div className="dashboard-content">Loading Settings...</div>}>
-            <SettingsPage onLogout={leaveWorkspace} />
+            <SettingsPage onLogout={leaveWorkspace} username={playerUsername} archiveProgress={archiveSyncProgress} />
           </Suspense>
         ) : (
           <section className="module-placeholder">

@@ -55,6 +55,7 @@ async def get_player_sync_plan(
             .where(Player.username == username, Game.played_at.is_not(None))
         ).all()
         cached_months = {(played_at.year, played_at.month) for played_at in existing_dates}
+        cached_months_in_archives = sorted(cached_months.intersection(all_months), reverse=True)
         cached_months_skipped = sum(
             1 for month_key in all_months
             if month_key not in recent_months and month_key in cached_months
@@ -73,6 +74,9 @@ async def get_player_sync_plan(
             "username": username,
             "mode": mode,
             "skip_recent": skip_recent,
+            "total_archive_months": len(all_months),
+            "cached_archive_months": len(cached_months_in_archives),
+            "cached_months": [{"year": year, "month": month} for year, month in cached_months_in_archives],
             "months": [{"year": year, "month": month} for year, month in months],
             "cached_months_skipped": cached_months_skipped,
         }

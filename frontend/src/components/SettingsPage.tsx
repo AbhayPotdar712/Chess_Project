@@ -3,6 +3,17 @@ import { Activity, CheckCircle2, Clock3, LogOut, RefreshCw, Save, Settings2 } fr
 import "./SettingsPage.css";
 
 const API = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api").replace(/\/$/, "");
+const ARCHIVE_PROGRESS_KEY = "chess-archive-sync-progress";
+
+type ArchiveProgress = {
+  username: string;
+  total: number;
+  synced: number;
+  remaining: number;
+  percent: number;
+  status: "syncing" | "complete" | "idle" | "failed";
+  updatedAt: string;
+};
 
 type Settings = {
   chesscom_username: string;
@@ -24,13 +35,74 @@ const defaults: Settings = {
   games_imported_last_sync: 0,
 };
 
-export default function SettingsPage({ onLogout }: { onLogout: () => void }) {
+export default function SettingsPage({ onLogout, username, archiveProgress }: {
+  onLogout: () => void;
+  username: string;
+  archiveProgress: ArchiveProgress | null;
+}) {
   const [settings, setSettings] = useState(defaults);
   const [health, setHealth] = useState("Checking local services…");
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [archiveOverview, setArchiveOverview] = useState<ArchiveProgress | null>(null);
+
+  useEffect(() => {
+    const refreshLocalProgress = () => {
+      try {
+        const saved = localStorage.getItem(ARCHIVE_PROGRESS_KEY);
+        const parsed = saved ? JSON.parse(saved) as ArchiveProgress : null;
+        setArchiveOverview(parsed?.username === username ? parsed : null);
+      } catch { /* Ignore malformed local progress and load the server overview below. */ }
+    };
+    refreshLocalProgress();
+    window.addEventListener("chess-archive-sync-progress-updated", refreshLocalProgress);
+    return () => window.removeEventListener("chess-archive-sync-progress-updated", refreshLocalProgress);
+  }, [username]);
+
+  useEffect(() => {
+    if (archiveProgress?.username === username) setArchiveOverview(archiveProgress);
+  }, [archiveProgress, username]);
+
+  useEffect(() => {
+    let active = true;
+    const loadArchiveOverview = async () => {
+      if (archiveProgress?.username === username) return;
+      try {
+        const saved = localStorage.getItem(ARCHIVE_PROGRESS_KEY);
+        const parsed = saved ? JSON.parse(saved) as ArchiveProgress : null;
+        if (parsed?.username === username && (parsed.status === "syncing" || parsed.status === "complete" || parsed.status === "failed")) return;
+      } catch { /* Continue with the server overview if there is no saved client progress. */ }
+      try {
+        const response = await fetch(`${API}/players/${encodeURIComponent(username)}/sync-plan?mode=full&skip_recent=true`);
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!active) return;
+        const total = Number(data.total_archive_months || 0);
+        const synced = Math.min(total, Number(data.cached_archive_months || 0));
+        const cached = archiveProgress?.username === username ? archiveProgress : (() => {
+          try {
+            const saved = localStorage.getItem(ARCHIVE_PROGRESS_KEY);
+            const parsed = saved ? JSON.parse(saved) as ArchiveProgress : null;
+            return parsed?.username === username ? parsed : null;
+          } catch { return null; }
+        })();
+        if (cached && (cached.status === "syncing" || cached.status === "complete" || cached.status === "failed")) return;
+        setArchiveOverview({
+          username,
+          total,
+          synced,
+          remaining: Math.max(0, total - synced),
+          percent: total ? Math.round(synced / total * 100) : 0,
+          status: "idle",
+          updatedAt: new Date().toISOString(),
+        });
+      } catch { /* The rest of Settings remains usable when archive status is unavailable. */ }
+    };
+    void loadArchiveOverview();
+    return () => { active = false; };
+  }, [username]);
 
   const loadSettings = useCallback(async () => {
     setLoading(true);
@@ -109,7 +181,13 @@ export default function SettingsPage({ onLogout }: { onLogout: () => void }) {
         <label className="settings-field settings-interval"><span>Sync interval</span><select value={settings.sync_interval_minutes} onChange={event => setSettings({...settings, sync_interval_minutes: Number(event.target.value)})}><option value={1}>Every 1 minute</option><option value={5}>Every 5 minutes</option><option value={15}>Every 15 minutes</option><option value={30}>Every 30 minutes</option><option value={60}>Every hour</option><option value={180}>Every 3 hours</option><option value={360}>Every 6 hours</option><option value={1440}>Every 24 hours</option></select></label>
         <div className="settings-actions"><button onClick={() => void saveSettings()} disabled={working}><Save size={15}/> Save settings</button><button className="settings-secondary" onClick={() => void syncNow()} disabled={working}><RefreshCw size={15} className={working ? "settings-spinning" : ""}/> Sync now</button></div>
       </section>
-      <section className="settings-card settings-status-card"><div><h2>Sync status</h2><p><Clock3 size={14}/> Last checked: {settings.last_sync_at ? new Date(settings.last_sync_at).toLocaleString() : "Not synced yet"}</p><p><CheckCircle2 size={14}/> {settings.last_sync_message || "No sync has run yet."}</p><small>Most recent sync imported {settings.games_imported_last_sync} new game(s). Status: {settings.last_sync_status}.</small></div><div className="settings-health"><span className="settings-status-dot"/>{health}</div></section>
+      <section className="settings-card settings-history-status">
+        <div className="settings-history-heading"><div><h2>Full history sync</h2><p>Progress across available Chess.com monthly archives for <strong>{username}</strong>.</p></div><strong>{archiveOverview ? `${archiveOverview.percent}%` : "—"}</strong></div>
+        <div className="settings-progress-track" role="progressbar" aria-label="Full history sync progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={archiveOverview?.percent ?? 0}><span style={{ width: `${archiveOverview?.percent ?? 0}%` }}/></div>
+        <div className="settings-history-counts"><span><strong>{archiveOverview?.synced ?? "—"}</strong> synced</span><span><strong>{archiveOverview?.remaining ?? "—"}</strong> remaining</span><span><strong>{archiveOverview?.total ?? "—"}</strong> total months</span></div>
+        <small>{archiveOverview?.status === "syncing" ? "Syncing in the background…" : archiveOverview?.status === "complete" ? "Full history sync complete." : archiveOverview?.status === "failed" ? "Sync paused after an error. Retry from the login page or dashboard." : archiveOverview ? "Based on archive months already stored; this updates while background sync runs." : "Loading archive progress…"}</small>
+      </section>
+      <section className="settings-card settings-status-card"><div><h2>Latest scheduled sync</h2><p><Clock3 size={14}/> Last checked: {settings.last_sync_at ? new Date(settings.last_sync_at).toLocaleString() : "Not synced yet"}</p><p><CheckCircle2 size={14}/> {settings.last_sync_message || "No sync has run yet."}</p><small>Most recent scheduled sync imported {settings.games_imported_last_sync} new game(s). Status: {settings.last_sync_status}.</small></div><div className="settings-health"><span className="settings-status-dot"/>{health}</div></section>
       <section className="settings-card settings-logout-card"><div><h2>Workspace session</h2><p>Leave this workspace and return to the Chess.com username screen.</p></div><button onClick={onLogout}><LogOut size={15}/> Log out</button></section>
       {message && <p className="settings-feedback settings-success">{message}</p>}{error && <p className="settings-feedback settings-error">{error}</p>}
     </>}

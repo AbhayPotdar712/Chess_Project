@@ -3,6 +3,7 @@ import {
   PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer,
   Tooltip, XAxis, YAxis,
 } from 'recharts'
+import type { BaseTickContentProps } from 'recharts'
 import type { MonthlyPerformance } from '../types/chess'
 
 export function MonthlyPerformanceChart({ data }: { data: MonthlyPerformance[] }) {
@@ -32,13 +33,10 @@ export function MonthlyPerformanceChart({ data }: { data: MonthlyPerformance[] }
 }
 
 export function PlayerDnaRadarChart({ data }: { data: { skill: string; score: number }[] }) {
-  const renderSkillLabel = ({ payload, x, y, cx }: {
-    payload?: { value?: string };
-    x?: number;
-    y?: number;
-    cx?: number;
+  const renderSkillLabel = ({ payload, x, y, cx }: BaseTickContentProps & {
+    cx?: number | string;
   }) => {
-    const label = payload?.value ?? ''
+    const label = String(payload?.value ?? '')
     const lines: Record<string, string[]> = {
       'Tactical Activity': ['Tactical', 'Activity'],
       'Opening Variety': ['Opening', 'Variety'],
@@ -46,11 +44,12 @@ export function PlayerDnaRadarChart({ data }: { data: { skill: string; score: nu
       'Positional Discipline': ['Positional', 'Discipline'],
     }
     const parts = lines[label] ?? [label]
-    const tickX = x ?? 0
-    const tickY = y ?? 0
-    const anchor = cx === undefined || Math.abs(tickX - cx) < 4
+    const tickX = Number(x)
+    const tickY = Number(y)
+    const centerX = cx === undefined ? undefined : Number(cx)
+    const anchor = centerX === undefined || Math.abs(tickX - centerX) < 4
       ? 'middle'
-      : tickX < cx ? 'end' : 'start'
+      : tickX < centerX ? 'end' : 'start'
 
     return (
       <text x={tickX} y={tickY - ((parts.length - 1) * 8)} fill="#9bb0c1" fontSize={15} textAnchor={anchor}>

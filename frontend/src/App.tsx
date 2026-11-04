@@ -134,6 +134,41 @@ function App() {
     return () => controller.abort()
   }, [primaryPlayerUsername])
 
+  async function runArchiveSync(username: string, mode: 'recent' | 'full', displayName?: string | null) {
+    const planResponse = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync-plan?mode=${mode}`)
+    const planData = await planResponse.json()
+    if (!planResponse.ok) throw new Error(planData.detail || `Unable to prepare game sync (${planResponse.status}).`)
+
+    const months = planData.months as Array<{ year: number; month: number }>
+    if (!months.length) {
+      setPlayerSearchMessage(`${displayName || username}: all available game archives are already synced.`)
+      return
+    }
+
+    let imported = 0
+    let skipped = 0
+    let failed = 0
+    for (const [index, archive] of months.entries()) {
+      const label = `${archive.year}-${String(archive.month).padStart(2, '0')}`
+      setPlayerSearchMessage(`${displayName || username}: syncing archive ${index + 1} of ${months.length} (${label})…`)
+      const response = await fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync/${archive.year}/${archive.month}`, { method: 'POST' })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.detail || `Sync failed for ${label} (${response.status}).`)
+      imported += Number(result.imported || 0)
+      skipped += Number(result.skipped || 0)
+      failed += Number(result.failed || 0)
+      if ((index + 1) % 3 === 0 || index === months.length - 1) {
+        setDashboardDataVersion(version => version + 1)
+      }
+    }
+
+    const cachedNote = Number(planData.cached_months_skipped || 0)
+      ? ` ${planData.cached_months_skipped} older months were already cached.`
+      : ''
+    setPlayerSearchMessage(`${displayName || username}: checked ${months.length} archive months; imported ${imported} games; ${skipped} already existed; ${failed} failed.${cachedNote}`)
+    setDashboardDataVersion(version => version + 1)
+  }
+
   async function syncWorkspacePlayer(inputUsername: string, refreshCurrent = false, establishLoginPlayer = false, mode: 'recent' | 'full' = 'recent') {
     const username = inputUsername.trim().toLowerCase()
     if (!username || username.length > 100 || /\s/.test(username)) {
@@ -187,16 +222,11 @@ function App() {
         ? `Profile loaded. Full game history is syncing in the background; previously synced months will be reused.`
         : `Profile loaded. The latest game archives are syncing in the background.`)
 
-      void fetch(`${API_BASE_URL}/players/${encodeURIComponent(username)}/sync?mode=${mode}`, { method: 'POST' })
-        .then(async syncResponse => {
-          const syncData = await syncResponse.json()
-          if (!syncResponse.ok) throw new Error(syncData.detail || `Game sync failed (${syncResponse.status}).`)
-          setPlayerSearchMessage(`${player.display_name || username}: synced ${syncData.archives_checked} archive months; imported ${syncData.imported} new games. ${syncData.archives_skipped_from_cache ? `${syncData.archives_skipped_from_cache} older months were already cached.` : ''}`)
-          setDashboardDataVersion(version => version + 1)
-        })
-        .catch(error => {
-          setPlayerSearchMessage(error instanceof Error ? `Profile loaded, but game sync failed: ${error.message}` : 'Profile loaded, but game sync failed.')
-        })
+      void runArchiveSync(username, mode, player.display_name).catch(error => {
+        setPlayerSearchMessage(error instanceof Error
+          ? `Profile loaded, but game sync stopped: ${error.message}`
+          : 'Profile loaded, but game sync stopped. Retry full history to continue.')
+      })
     } catch (error) {
       if (establishLoginPlayer) setHasEnteredWorkspace(false)
       setPlayerSearchMessage('')

@@ -23,6 +23,94 @@ router = APIRouter(
 )
 
 
+@router.get("/{username}/sync-plan")
+async def get_player_sync_plan(
+    username: str,
+    mode: str = Query("recent", pattern="^(recent|full)$"),
+    db: Session = Depends(get_db),
+):
+    """Return a list of archive months to sync, excluding cached history."""
+    username = normalize_username(username)
+    try:
+        archives = await get_player_game_archives(username)
+        months = []
+        for archive in archives:
+            parts = archive.rstrip("/").split("/")
+            try:
+                year, month = int(parts[-2]), int(parts[-1])
+            except (IndexError, ValueError):
+                continue
+            if year >= 2000 and 1 <= month <= 12:
+                months.append((year, month))
+
+        all_months = sorted(set(months), reverse=True)
+        recent_months = set(all_months[:3])
+        existing_dates = db.scalars(
+            select(Game.played_at)
+            .join(
+                Player,
+                or_(Game.white_player_id == Player.id, Game.black_player_id == Player.id),
+            )
+            .where(Player.username == username, Game.played_at.is_not(None))
+        ).all()
+        cached_months = {(played_at.year, played_at.month) for played_at in existing_dates}
+        cached_months_skipped = sum(
+            1 for month_key in all_months
+            if month_key not in recent_months and month_key in cached_months
+        ) if mode == "full" else 0
+        months = (
+            all_months[:3]
+            if mode == "recent"
+            else [month_key for month_key in all_months if month_key in recent_months or month_key not in cached_months]
+        )
+
+        return {
+            "username": username,
+            "mode": mode,
+            "months": [{"year": year, "month": month} for year, month in months],
+            "cached_months_skipped": cached_months_skipped,
+        }
+    except httpx.HTTPStatusError as error:
+        if error.response.status_code == 429:
+            raise HTTPException(
+                status_code=429,
+                detail="Chess.com rate limit reached. Wait before syncing this player again.",
+                headers={"Retry-After": error.response.headers.get("Retry-After", "60")},
+            ) from error
+        raise HTTPException(status_code=502, detail="Chess.com returned an unsuccessful response.") from error
+    except httpx.HTTPError as error:
+        raise HTTPException(status_code=502, detail="Unable to retrieve Chess.com archives.") from error
+
+
+@router.post("/{username}/sync/{year}/{month}")
+async def sync_player_archive_month(
+    username: str,
+    year: int,
+    month: int,
+    db: Session = Depends(get_db),
+):
+    """Fetch and import one Chess.com archive month as a short request."""
+    username = normalize_username(username)
+    if year < 2000 or not 1 <= month <= 12:
+        raise HTTPException(status_code=400, detail="Invalid archive month.")
+    try:
+        games = await get_monthly_games(username, year, month)
+        summary = await run_in_threadpool(import_monthly_games, db, games)
+        return {"year": year, "month": month, **summary}
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+    except httpx.HTTPStatusError as error:
+        if error.response.status_code == 429:
+            raise HTTPException(
+                status_code=429,
+                detail="Chess.com rate limit reached. Wait before syncing this archive again.",
+                headers={"Retry-After": error.response.headers.get("Retry-After", "60")},
+            ) from error
+        raise HTTPException(status_code=502, detail="Chess.com returned an unsuccessful response.") from error
+    except httpx.HTTPError as error:
+        raise HTTPException(status_code=502, detail="Unable to retrieve the Chess.com archive.") from error
+
+
 @router.post("/{username}/sync")
 async def sync_player_workspace(
     username: str,

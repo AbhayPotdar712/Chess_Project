@@ -66,7 +66,7 @@ function App() {
   const [primaryPlayerUsername, setPrimaryPlayerUsername] = useState('')
   const [playerSearchText, setPlayerSearchText] = useState(DEFAULT_USERNAME)
   const [searchingPlayer, setSearchingPlayer] = useState(false)
-  const [loginSyncMode, setLoginSyncMode] = useState<'recent' | 'full'>('recent')
+  const [loginSyncMode, setLoginSyncMode] = useState<'recent' | 'full'>('full')
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false)
   const [dashboardDataVersion, setDashboardDataVersion] = useState(0)
   const [playerSearchMessage, setPlayerSearchMessage] = useState('')
@@ -458,8 +458,8 @@ function App() {
             />
             <label htmlFor="workspace-login-sync-mode">Game history</label>
             <select id="workspace-login-sync-mode" value={loginSyncMode} onChange={event => setLoginSyncMode(event.target.value as 'recent' | 'full')} disabled={searchingPlayer}>
+              <option value="full">Full history · sync in background (default)</option>
               <option value="recent">Quick start · latest 3 months</option>
-              <option value="full">Full history · sync in background</option>
             </select>
             <button type="submit" disabled={searchingPlayer}>
               {searchingPlayer ? <RefreshCw size={16} className="workspace-search-spin" /> : <Search size={16} />}
